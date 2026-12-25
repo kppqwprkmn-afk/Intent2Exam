@@ -17,7 +17,8 @@
 | 21:45 | 最终回填 | P09（tag `v1.0`） | P08 | 回填 hash/文档修正；等待参赛者补身份、视频、Key、推送 | tag `v1.0` |
 | 22:1x | 身份与真实模型准备 | P10（`c5a2698`） | P08 | 填参赛者身份；增加 `pnpm test:openai` 真实 Key 验收脚本与说明 | 身份/报告；脚本语法与假 Provider 验证 |
 | 22:xx | 最终提交版 | P11（tag `v1.1`） | P08 | 版本号/报告 tag/EVOLUTION 最终回填 | tag `v1.1` |
-| 录制后 | 视频与原始录屏 | P12 起 | P04 | 人类现场 3 条 Prompt 链录屏、原始截图 | 待录制 |
+| 22:xx | 视频字卡 | P12 | — | 3 张 1920×1080 字卡、HTML 源与生成脚本 | 尺寸/视觉检查 |
+| 录制后 | 视频与原始录屏 | P13 起 | P04 | 人类现场 3 条 Prompt 链录屏、原始截图 | 待录制 |
 
 ## 2. 基线说明
 
@@ -41,7 +42,8 @@
 | P09（tag `v1.0`） | P09 | 最终回填 | P08 hash、报告 tag 行、视频脚本文档 hash | `git tag` |
 | `c5a2698` | P10 | 身份与真实模型验收 | 填写 A 组/潘欣微/广州理工学院；`pnpm test:openai` 脚本与 `docs/REAL_MODEL_TEST.md` | `node --check`；假 Provider 全链路 |
 | P11（tag `v1.1`） | P11 | 最终提交版 | 版本号、报告 tag、EVOLUTION 版本表回填 | tag `v1.1` |
-| P12（待录制） | P04 | 视频与原始录屏 | 3 条现场 Prompt 链录屏/截图、视频成片 | 视频时长/清晰度检查 |
+| P12 | — | 视频字卡 | `video/cards/` 3 张 1920×1080 字卡、`cards.html`、`build-video-cards.mjs` | PNG 尺寸；视觉检查 |
+| P13（待录制） | P04 | 视频与原始录屏 | 3 条现场 Prompt 链录屏/截图、视频成片 | 视频时长/清晰度检查 |
 
 ## 4. 未采纳的 AI 建议
 
@@ -88,6 +90,7 @@
 - [x] P09：最终 hash 回填、`v1.0` 文档阶段 tag。
 - [x] P10：身份回填、真实模型验收脚本（`pnpm test:openai`，假 Provider 验证通过）。
 - [x] P11：版本号、报告 tag、EVOLUTION 回填、`v1.1` tag。
+- [x] 视频字卡：开场、AI 复盘说明、片尾，3 张 1920×1080 PNG + 生成脚本。
 - [x] 参赛者身份信息：组别 A 组 / 姓名 潘欣微 / 学校 广州理工学院 已填入 README 与技术报告封面；指导教师待定。
 - [ ] P04：3 条人类现场 Prompt 链的原始录屏/截图，放入 `docs/prompts/raw/assets/`。
 - [ ] 真实 OpenAI 兼容 Key 的端到端复测（适配层已用本地模拟 OpenAI 服务验证；已提供 `pnpm test:openai`，待填 `.env`；或确认采用 mock 演示模式）。
