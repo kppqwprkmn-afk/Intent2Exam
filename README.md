@@ -310,7 +310,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 1. 在 GitHub/Gitee 创建 **Public** 仓库，推送本目录（含 `.git` 历史与 tag），把链接填入第 0 节和提交系统。
 2. 组别/姓名/学校已填；指导教师确定后补填。组别必须与学籍匹配。
 3. 录制 **5—8 分钟、1080p MP4** 演示视频；AI 协同段至少 2 分钟；脚本见 `docs/video-storyboard.md` 与 `docs/video-ai-collaboration-script.md`。
-4. 把 DSH 原始对话截图/录屏和 3 条现场 Prompt 链放在 `docs/prompts/raw/assets/`；视频字卡已备好在 `video/cards/`；不要放 Key 与个人数据。
+4. 把 DSH 原始对话截图/录屏和 3 条现场 Prompt 链放在 `docs/prompts/raw/assets/`；视频字卡/剪辑时间线/截图索引已备好在 `video/`；不要放 Key 与个人数据。
 5. 编辑 `docs/technical-report.md` 封面身份信息后执行 `pnpm build:report`，生成/更新 `docs/technical-report.pdf`（≤30 页）。
 6. 确认国赛报名、缴费、组别；按官方个人中心的精确截止时间提交。
 7. 提交前逐项对照 `SUBMISSION.md`。

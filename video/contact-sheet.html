@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>题契 Intent2Exam · 截图索引</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: #f6f1e7; }
+      body {
+        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+        color: #1d1a15;
+      }
+      .sheet {
+        width: 1920px;
+        height: 1080px;
+        padding: 54px 60px 38px;
+        display: flex;
+        flex-direction: column;
+        background: #f6f1e7;
+      }
+      .header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-bottom: 2px solid #d8cdb9;
+        padding-bottom: 22px;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+        font-size: 48px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .sub { color: #7e7464; font-size: 20px; margin-top: 8px; }
+      .seal {
+        width: 78px;
+        height: 78px;
+        border: 2px solid #b64a2b;
+        border-radius: 10px;
+        color: #b64a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+        font-size: 42px;
+        font-weight: 700;
+        transform: rotate(-5deg);
+      }
+      .grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 24px;
+        padding: 28px 0 20px;
+      }
+      .shot {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .shot img {
+        width: 100%;
+        aspect-ratio: 1.44;
+        object-fit: cover;
+        border: 1px solid #d8cdb9;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .caption {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        color: #3a342b;
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      .caption b {
+        color: #b64a2b;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        border-top: 1px solid #d8cdb9;
+        padding-top: 18px;
+        color: #7e7464;
+        font-size: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="sheet" id="contact-sheet">
+      <div class="header">
+        <div>
+          <h1>题契 Intent2Exam · 演示流程</h1>
+          <div class="sub">视频 b-roll / 截图索引 · 10 张整理版</div>
+        </div>
+        <div class="seal">契</div>
+      </div>
+      <div class="grid">
+        <div class="shot">
+          <img src="../screenshots/01-dashboard.png" alt="工作台" />
+          <div class="caption"><b>01</b> 工作台 · 示例数据与入口</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/02-studio.png" alt="命题工坊" />
+          <div class="caption"><b>02</b> 命题工坊 · 意图 / 契约</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/03-generation.png" alt="生成现场" />
+          <div class="caption"><b>03</b> 生成现场 · SSE / 蓝图</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/04-exam-ready.png" alt="整卷校验通过" />
+          <div class="caption"><b>04</b> 整卷校验通过 · 待发布</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/05-exam-published.png" alt="已发布" />
+          <div class="caption"><b>05</b> 已发布 · 进入学生端</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/06-practice.png" alt="学生作答" />
+          <div class="caption"><b>06</b> 学生作答 · 答题卡</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/07-attempt.png" alt="个人报告" />
+          <div class="caption"><b>07</b> 个人报告 · 54 分</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/08-report.png" alt="班级学情" />
+          <div class="caption"><b>08</b> 班级学情 · 4 份 / 72.8</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/09-remedial.png" alt="补偿卷" />
+          <div class="caption"><b>09</b> 补偿卷 · 3 题</div>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/10-new-course.png" alt="新建课程" />
+          <div class="caption"><b>10</b> 新建课程 · AI 解析大纲</div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>视频字卡：video/cards/ · 分镜：docs/video-storyboard.md · AI 协同脚本：docs/video-ai-collaboration-script.md</span>
+        <span>产品演示使用演示引擎（Mock）</span>
+      </div>
+    </section>
+  </body>
+</html>
