@@ -30,6 +30,8 @@
 | `f188a99` | P07 | 9 个契约/种子单测、Playwright 全链路 E2E、验收截图 | `contract.test.ts`、`scripts/e2e.mjs`、`screenshots/` |
 | `0701ff8` | P08 | README、Prompt 索引、EVOLUTION、技术文档、视频脚本、Provider 适配层测试 | `docs/`、`README.md`、`scripts/testing/` |
 | tag `v1.0` | P09 | 最终回填：P08 hash、报告 tag 行、视频脚本文档 hash；用户身份/视频仍待补 | `docs/` |
+| `c5a2698` | P10 | 身份回填；真实 Key 验收脚本 `pnpm test:openai` 与说明 | `docs/REAL_MODEL_TEST.md`、`scripts/testing/` |
+| tag `v1.1` | P11 | 版本号、报告 tag、EVOLUTION 最终回填 | `docs/`、`README.md` |
 
 ## 3. 真实修复记录
 

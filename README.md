@@ -2,7 +2,7 @@
 
 > 全国高校 Vibe Coding 开发挑战赛 · 国赛作品  
 > 组别：A 组　姓名：潘欣微　学校：广州理工学院　指导教师：待定（如有）  
-> 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.0` 提交版  
+> 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.1` 提交版  
 > 仓库：`<GitHub / Gitee Public 链接>`　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（录制后放入）  
 > 开发 AI：DeepSeek Harness（`deepseek-flash`）　运行时 AI：mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）
 
@@ -267,7 +267,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 ## 6. 可复现性证据
 
-- **Git**：7 个模块提交（P01—P07）覆盖脚手架、领域类型、契约/种子、AI Provider、生成/判分/API、前端、测试；`v0.1` 为可运行基线。后续文档/验证/修复继续以新的小提交推进，`v1.0` 为提交版 tag。
+- **Git**：7 个模块提交（P01—P07）覆盖脚手架、领域类型、契约/种子、AI Provider、生成/判分/API、前端、测试；`v0.1` 为可运行基线。后续文档、验证与身份回填继续以新的小提交推进，`v1.1` 为提交版 tag（`v1.0` 为文档阶段 tag）。
 - **编号说明**：提交信息里的 `[P01]`—`[P07]` 是模块提交编号；`docs/prompts/P01`—`P04` 是 Prompt 链/视频编号，两者不是一一对应；映射见 `docs/EVOLUTION.md` 第 3 节。
 - **原始 Prompt**：`docs/prompts/raw/` 包含脱敏的会话消息、首条赛题输入、构建记录与导出说明；原始会话 `.jsonl.zstd` 保留在参赛者本机，评审可索取。
 - **测试**：`server/src/contract.test.ts` 覆盖契约、蓝图、种子、补偿卷；`scripts/e2e.mjs` 覆盖真实 Chrome 全链路（9 个单测 + E2E）。
@@ -281,7 +281,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 | 维度（权重） | 本作品的证据 |
 |---|---|
-| 过程可复现性与演进链路（25%） | 7 个模块提交 + v0.1/v1.0；真实会话日志（含人类原文与 AI 回复）；Prompt 链与构建记录；9 个单测 + E2E；10 分钟复现；截图；无伪造历史声明 |
+| 过程可复现性与演进链路（25%） | 7 个模块提交 + v0.1/v1.1；真实会话日志（含人类原文与 AI 回复）；Prompt 链与构建记录；9 个单测 + E2E；10 分钟复现；截图；无伪造历史声明 |
 | 解题有效性与实用价值（25%） | 教师出卷/学生错因/班级薄弱点的完整闭环；示例课程 6 题 100 分；示例作答 54 分；种子班级平均 79 / 视频流程 4 份平均 72.8；薄弱点→补偿卷；可打印/PDF |
 | 方法创新性与意图控制（20%） | “意图 → 契约 → 蓝图 → 内容 → 校验”分层；最大余数难度分配；三层校验；失败逐题修复；SSE 状态；mock/真实模型可切换 |
 | 工程质量与架构设计（15%） | TypeScript strict；zod；契约/生成/判分/Provider 解耦；JSON store 原子写；SSE 重放；单进程交付；错误态；单测 + E2E |

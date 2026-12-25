@@ -79,7 +79,7 @@ pnpm test:provider
 
 - [ ] `git status` 干净；`data/`、`data-e2e/`、`data-openai-test/`、`.env`、`node_modules/` 未被提交；
 - [ ] `git log` 能看到 P01—P07 模块提交，不是单一 initial commit；
-- [ ] `v0.1` 与 `v1.0` tag 存在；
+- [ ] `v0.1` 与 `v1.1` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
 - [ ] 可选：按 `docs/REAL_MODEL_TEST.md` 填 `.env` 后跑 `pnpm test:openai`，确认真实模型可用（会消耗 API 额度）；

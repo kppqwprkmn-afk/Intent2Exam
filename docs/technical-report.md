@@ -13,7 +13,7 @@
     <tr><th>参赛选手</th><td>潘欣微</td></tr>
     <tr><th>学校</th><td>广州理工学院</td></tr>
     <tr><th>指导教师</th><td>待定（如有）</td></tr>
-    <tr><th>作品版本</th><td>v1.0（可运行基线 v0.1，2026-12-25）</td></tr>
+    <tr><th>作品版本</th><td>v1.1（可运行基线 v0.1，2026-12-25）</td></tr>
     <tr><th>技术栈</th><td>React 18 · Vite 6 · TypeScript · Express 4 · JSON store · SSE · KaTeX</td></tr>
     <tr><th>开发 AI</th><td>DeepSeek Harness（deepseek-flash）</td></tr>
     <tr><th>运行时 AI</th><td>mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）</td></tr>
@@ -349,7 +349,7 @@ $ pnpm test:openai   # 可选：真实 Key；需先填 .env
 
 - 7 个模块提交：P01 脚手架、P02 领域类型/题库、P03 契约/种子、P04 Provider、P05 任务/API、P06 前端、P07 测试；`v0.1` 为可运行基线。
 - 说明：应用是在 2026-12-25 一个连续的 AI 会话中从 0 跑通的；7 个提交是跑通后按模块整理的快照，时间集中在 21:32。我们没有改写提交时间，也没有把 AI 代码伪装成人类手写；更细的真实执行顺序在原始会话记录与工具调用中。
-- 后续文档、Provider 适配层测试与最终回填继续使用新的增量提交；`v1.0` 为提交版 tag。
+- 后续文档、Provider 适配层测试与最终回填继续使用新的增量提交；`v1.1` 为提交版 tag（`v1.0` 为文档阶段 tag）。
 - 注意：提交信息里的 `[P01]`—`[P07]` 是模块提交编号；`docs/prompts/P01`—`P04` 是 Prompt 链/视频编号，二者不是一一对应；映射见 `docs/EVOLUTION.md` 第 3 节。
 
 ## 4.4 Prompt 证据与原始会话
@@ -545,6 +545,6 @@ pnpm start
 | 原始截图 | `screenshots/` |
 | 测试/验收 | `server/src/contract.test.ts`、`scripts/e2e.mjs`、`scripts/testing/fake-openai-test.mjs` |
 | 可运行基线 | 提交 `f188a99` / tag `v0.1` |
-| 提交版 | tag `v1.0` |
+| 提交版 | tag `v1.1` |
 
 > 仓库/视频链接与指导教师由参赛者最终确认；本报告中的示例数据均为虚构演示数据。
