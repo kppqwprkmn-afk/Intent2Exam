@@ -4,6 +4,8 @@
 
 ## 1. 填写 .env（不要提交）
 
+> 找不到 `.env.example`：回到仓库根目录，双击 `填真实模型Key.bat`；它会生成 `.env` 并打开记事本。不要用聊天发送 Key。
+
 ```powershell
 Copy-Item .env.example .env
 ```

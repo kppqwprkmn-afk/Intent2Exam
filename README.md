@@ -96,6 +96,7 @@ pnpm start
 - `.env.example` 只放占位值；`.env` 已写入 `.gitignore`。
 - `AI_MODE=openai` 但没有 Key 时，服务端会回退到 mock 并在日志/徽标中提示“未配置 Key”。
 - 真实模式：复制 `.env.example` 为 `.env`，填好 Key 与 Base URL，重启 `pnpm start`；顶栏徽标变为“真实模型 · 模型名”，题目卡片来源变为“AI 生成”。
+- 找不到 `.env.example`：双击仓库根目录的 `填真实模型Key.bat`，它会生成 `.env` 并打开记事本；说明见 [真实模型配置说明.md](真实模型配置说明.md)。
 - 真实模式失败时不会静默伪装成功：解析/判分失败会显示错误；生成任务会标记失败题目并允许重试。
 - 真实模式验收：见 `docs/REAL_MODEL_TEST.md`；填好 `.env` 后可运行 `pnpm test:openai`（会消耗 API 额度，不打印 Key）。
 
