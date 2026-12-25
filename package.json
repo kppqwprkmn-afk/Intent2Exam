@@ -11,6 +11,7 @@
     "build:report": "node scripts/build-report.mjs",
     "build:cards": "node scripts/build-video-cards.mjs",
     "build:contact": "node scripts/build-video-contact-sheet.mjs",
+    "build:subtitles": "node scripts/build-video-subtitles.mjs",
     "start": "node server/dist/index.js",
     "preview": "pnpm build && pnpm start",
     "test": "vitest run",

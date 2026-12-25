@@ -34,7 +34,8 @@
 | tag `v1.1` | P11 | 版本号、报告 tag、EVOLUTION 最终回填 | `docs/`、`README.md` |
 | `ce62b5a` | P12 | 视频字卡：开场/AI 复盘说明/片尾 | `video/cards/` |
 | `046df6b` | P13 | b-roll 截图索引、7:50 剪辑时间线 | `video/contact-sheet.png`、`video/EDITING.md` |
-| P14（本批） | P14 | 干净快照 install/build/test/e2e；修复 E2E 首屏标题等待竞态（F8） | `scripts/e2e.mjs`、`docs/REPRO_CLEAN_INSTALL.md` |
+| `ee6db1a` | P14 | 干净快照 install/build/test/e2e；修复 E2E 首屏标题等待竞态（F8） | `scripts/e2e.mjs`、`docs/REPRO_CLEAN_INSTALL.md` |
+| P15（本批） | P15 | 按 7:50 分镜生成字幕底稿 | `scripts/build-video-subtitles.mjs`、`video/subtitles.srt` |
 
 ## 3. 真实修复记录
 

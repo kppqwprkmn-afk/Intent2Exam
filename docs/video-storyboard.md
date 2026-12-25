@@ -7,6 +7,7 @@
 > 产品默认 `AI_MODE=mock`（演示引擎）；真实模型模式通过 OpenAI 兼容接口接入。片中如实区分，不把 mock 说成真实大模型。
 > 已生成 1920×1080 字卡：`video/cards/01-opening.png`（0:00—0:04）、`02-ai-review.png`（AI 段开头）、`03-closing.png`（7:30—7:50）；可用 `pnpm build:cards` 重新生成。
 > 剪辑时间线：`video/EDITING.md`；b-roll 截图索引：`video/contact-sheet.png`。
+> 字幕底稿：`video/subtitles.srt`（按 7:50 节奏生成；实际旁白如不同请整体平移/校对）。
 
 ## 0. 先看三件事
 
