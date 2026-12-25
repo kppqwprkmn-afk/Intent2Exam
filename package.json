@@ -1,0 +1,42 @@
+{
+  "name": "intent2exam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "题契 Intent2Exam —— 意图驱动的命题与测评闭环",
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"tsx watch server/src/index.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "tsc --noEmit && vite build --config web/vite.config.ts && tsup server/src/index.ts --format esm --out-dir server/dist --clean",
+    "start": "node server/dist/index.js",
+    "preview": "pnpm build && pnpm start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "katex": "^0.16.11",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "playwright-core": "^1.49.1",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
