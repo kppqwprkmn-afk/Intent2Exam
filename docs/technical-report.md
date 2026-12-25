@@ -9,10 +9,10 @@
   <div class="cover-rule"></div>
   <table class="cover-meta">
     <tr><th>赛事</th><td>全国高校 Vibe Coding 开发挑战赛 · 国赛</td></tr>
-    <tr><th>参赛组别</th><td>________</td></tr>
-    <tr><th>参赛选手</th><td>________</td></tr>
-    <tr><th>学校</th><td>________</td></tr>
-    <tr><th>指导教师</th><td>________（如有）</td></tr>
+    <tr><th>参赛组别</th><td>A 组</td></tr>
+    <tr><th>参赛选手</th><td>潘欣微</td></tr>
+    <tr><th>学校</th><td>广州理工学院</td></tr>
+    <tr><th>指导教师</th><td>待定（如有）</td></tr>
     <tr><th>作品版本</th><td>v1.0（可运行基线 v0.1，2026-12-25）</td></tr>
     <tr><th>技术栈</th><td>React 18 · Vite 6 · TypeScript · Express 4 · JSON store · SSE · KaTeX</td></tr>
     <tr><th>开发 AI</th><td>DeepSeek Harness（deepseek-flash）</td></tr>
@@ -336,11 +336,14 @@ $ pnpm e2e
 $ pnpm test:provider
 {"ok": true, "mode": "openai", "questions": 6,
  "generateQuestionCalls": 7, "attemptScore": 80}
+
+$ pnpm test:openai   # 可选：真实 Key；需先填 .env
 ```
 
 - `contract.test.ts`：示例契约、6 槽位蓝图（题型/知识点/难度/分值）、总分不一致拒绝、示例题库覆盖、单题校验、非法 LaTeX、种子校验、演示班级分数、补偿契约。
 - `scripts/e2e.mjs`：独立端口 8791 + `data-e2e`，真实 Chrome 走完“解析意图 → 生成 → 发布 → 学生 54 分 → 班级学情 → 补偿卷 → 新建课程”。
 - `scripts/testing/fake-openai-test.mjs`：本地模拟 OpenAI 服务，验证真实模式适配层与 JSON 重试。
+- `scripts/testing/real-openai-smoke.mjs`：真实 Key 端到端验收脚本（`pnpm test:openai`），待填入 `.env` 后运行；使用独立数据目录，不打印 Key。
 
 ## 4.3 Git 演进与真实性
 
@@ -372,7 +375,7 @@ Node 24.16 / pnpm 11.28.5 / Windows 11 验证；安装依赖后构建约 2 秒�
 
 ## 4.6 未验证项与风险
 
-- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；适配层已用本地模拟服务验证；参赛者需填入 `.env` 后复测。
+- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；适配层已用本地模拟服务验证；已提供 `pnpm test:openai`，参赛者填入 `.env` 后复测。
 - 未做真实教师/学生访谈；示例课程、试卷、演示班级为虚构；真实用户验证是建议补充项。
 - 当前不解析 PDF/DOCX；教师需粘贴大纲文本。
 - 单进程 JSON store，未做并发压测/多租户/鉴权。
@@ -427,7 +430,7 @@ Node 24.16 / pnpm 11.28.5 / Windows 11 验证；安装依赖后构建约 2 秒�
 
 - TypeScript strict；`tsc --noEmit` 作为构建一部分；
 - API 入参全部经 zod；AI 输出经 zod + 业务校验；
-- 9 个单测 + E2E + Provider 适配层测试；
+- 9 个单测 + E2E + Provider 适配层测试；真实 Key 验收脚本 `pnpm test:openai`（待填 `.env`）；
 - 前端 `QuestionBody` 三模式复用选项/公式/答案渲染；SSE 幂等更新。
 
 ## 6.2 安全与数据边界
@@ -505,6 +508,7 @@ pnpm start
 pnpm test          # 9 个单测
 pnpm e2e           # 独立 8791 + data-e2e + Chrome 全链路
 pnpm test:provider # 本地模拟 OpenAI 服务，验证真实模式适配层
+pnpm test:openai   # 可选：真实 Key；先按 docs/REAL_MODEL_TEST.md 填 .env
 ```
 
 ```text
@@ -535,6 +539,7 @@ pnpm start
 | 架构细节/API | `docs/architecture.md` |
 | Prompt 索引与三条链 | `docs/prompts/README.md`、`P01—P04` |
 | 原始会话/首条赛题/构建记录 | `docs/prompts/raw/` |
+| 真实模型验收 | `docs/REAL_MODEL_TEST.md`、`pnpm test:openai` |
 | 演进记录/未采纳建议/失败修复 | `docs/EVOLUTION.md` |
 | 评审对照 | `docs/competition-mapping.md` |
 | 原始截图 | `screenshots/` |
@@ -542,4 +547,4 @@ pnpm start
 | 可运行基线 | 提交 `f188a99` / tag `v0.1` |
 | 提交版 | tag `v1.0` |
 
-> 身份信息（组别/姓名/学校/指导教师）与仓库/视频链接由参赛者最终填写；本报告中的示例数据均为虚构演示数据。
+> 仓库/视频链接与指导教师由参赛者最终确认；本报告中的示例数据均为虚构演示数据。

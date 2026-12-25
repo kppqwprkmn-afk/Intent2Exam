@@ -1,7 +1,7 @@
 # 题契 Intent2Exam｜把命题意图，写进一张可校验的卷子
 
 > 全国高校 Vibe Coding 开发挑战赛 · 国赛作品  
-> 组别：`<请填写：研究生组 / A 组 / B 组 / C 组>`　姓名：`<请填写>`　学校：`<请填写>`  
+> 组别：A 组　姓名：潘欣微　学校：广州理工学院　指导教师：待定（如有）  
 > 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.0` 提交版  
 > 仓库：`<GitHub / Gitee Public 链接>`　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（录制后放入）  
 > 开发 AI：DeepSeek Harness（`deepseek-flash`）　运行时 AI：mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）
@@ -97,6 +97,7 @@ pnpm start
 - `AI_MODE=openai` 但没有 Key 时，服务端会回退到 mock 并在日志/徽标中提示“未配置 Key”。
 - 真实模式：复制 `.env.example` 为 `.env`，填好 Key 与 Base URL，重启 `pnpm start`；顶栏徽标变为“真实模型 · 模型名”，题目卡片来源变为“AI 生成”。
 - 真实模式失败时不会静默伪装成功：解析/判分失败会显示错误；生成任务会标记失败题目并允许重试。
+- 真实模式验收：见 `docs/REAL_MODEL_TEST.md`；填好 `.env` 后可运行 `pnpm test:openai`（会消耗 API 额度，不打印 Key）。
 
 ### 3.4 演示数据与重置
 
@@ -111,6 +112,7 @@ pnpm build        # tsc --noEmit + Vite + tsup
 pnpm test         # 9 个契约/种子单测
 pnpm e2e          # 启动独立 mock 服务（8791），真实 Chrome 走完整链路
 pnpm test:provider # 本地模拟 OpenAI 服务，验证真实模式适配层/JSON 重试/判分/学情
+pnpm test:openai   # 可选：真实 Key 的端到端验收；需先填 .env，会消耗 API 额度
 ```
 
 预期：
@@ -126,6 +128,8 @@ Provider     {"ok": true, "mode": "openai", "questions": 6, "generateQuestionCal
 `pnpm e2e` 使用独立端口 8791 和 `data-e2e/`，不会污染 `data/`；它需要 `pnpm build` 先生成 `server/dist` 与 `web/dist`。如果 Chrome 不在默认路径，编辑 `scripts/e2e.mjs` 的 `CHROME` 变量。
 
 `pnpm test:provider` 是一个**测试替身**（`scripts/testing/fake-openai-test.mjs`）：在 8792 启动应用、8794 启动假的 OpenAI 兼容服务，验证真实模式的 `/courses/analyze → /intent → /exams → 生成 → 发布 → 作答 → 学情`。它故意让第一次题目生成返回非 JSON，确认 Provider 的 JSON 重试生效；`generateQuestionCalls: 7` 即 6 题 + 1 次重试。它不是产品运行时，不会在视频里冒充真实模型。
+
+`pnpm test:openai` 是**真实 Key**的端到端验收（可选，会消耗 API 额度）：先按 `docs/REAL_MODEL_TEST.md` 填好 `.env`，再运行。脚本不打印 Key，使用独立 `data-real-smoke/`，不会污染演示数据。
 
 ### 3.6 预期结果
 
@@ -295,7 +299,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 - 当前不支持 PDF/DOCX 文件上传；教师可粘贴大纲文本；下一步可接 `mammoth` / `pdf-parse`。
 - mock 模式是内置示例题库，不是通用生成器；任意课程/任意意图需切真实模型。
-- 真实模型模式尚未用真实 Key 在本仓库跑端到端；已通过本地模拟 OpenAI 服务验证适配层（`pnpm test:provider`，6 题、1 次 JSON 重试、判分、学情解读）。需参赛者填入 `.env` 后复测。
+- 真实模型模式尚未用真实 Key 在本仓库跑端到端；已通过本地模拟 OpenAI 服务验证适配层（`pnpm test:provider`，6 题、1 次 JSON 重试、判分、学情解读），并提供了 `pnpm test:openai`；参赛者填入 `.env` 后复测。
 - 单进程 JSON 存储，面向本机单用户；未做并发压测、鉴权、多租户与云端部署。
 - 未做真实教师/学生访谈；示例课程、演示班级为虚构数据。真实用户验证是提交前建议补充项。
 - 题目生成是“逐题完成再落盘”的状态流，不是 token 级流式；题目失败不会静默消失。
@@ -304,7 +308,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 ## 10. 提交前必须由参赛者补充
 
 1. 在 GitHub/Gitee 创建 **Public** 仓库，推送本目录（含 `.git` 历史与 tag），把链接填入第 0 节和提交系统。
-2. 填写组别、姓名、学校、指导教师（如有）；组别必须与学籍匹配。
+2. 组别/姓名/学校已填；指导教师确定后补填。组别必须与学籍匹配。
 3. 录制 **5—8 分钟、1080p MP4** 演示视频；AI 协同段至少 2 分钟；脚本见 `docs/video-storyboard.md` 与 `docs/video-ai-collaboration-script.md`。
 4. 把 DSH 原始对话截图/录屏和 3 条现场 Prompt 链放在 `docs/prompts/raw/assets/`；不要放 Key 与个人数据。
 5. 编辑 `docs/technical-report.md` 封面身份信息后执行 `pnpm build:report`，生成/更新 `docs/technical-report.pdf`（≤30 页）。

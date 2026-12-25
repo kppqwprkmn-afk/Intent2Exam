@@ -5,6 +5,7 @@ web/dist/
 data/
 data-e2e/
 data-openai-test/
+data-real-smoke/
 .env
 *.log
 .DS_Store

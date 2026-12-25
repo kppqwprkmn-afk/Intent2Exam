@@ -110,7 +110,7 @@ $ pnpm e2e
 
 ## 6. 未验证 / 边界
 
-- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；当前验证覆盖 typecheck、契约单测、mock 全链路 E2E，以及用本地模拟 OpenAI 服务验证适配层（`pnpm test:provider`：6 题、1 次 JSON 重试、判分、学情解读，`attemptScore: 80`）。真实模式需参赛者填入 `.env` 后复测。
+- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；当前验证覆盖 typecheck、契约单测、mock 全链路 E2E，以及用本地模拟 OpenAI 服务验证适配层（`pnpm test:provider`：6 题、1 次 JSON 重试、判分、学情解读，`attemptScore: 80`）；已提供 `pnpm test:openai`，参赛者填入 `.env` 后复测。
 - 当前版本不支持 PDF/DOCX 文件上传；教师可粘贴大纲文本，或使用内置示例大纲。
 - 单进程 JSON 存储，面向本机单用户/小团队；未做并发压测与多租户鉴权。
 - 示例课程、试卷与演示班级均为虚构/演示数据，不是真实学校数据。

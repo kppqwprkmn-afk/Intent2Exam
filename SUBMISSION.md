@@ -31,7 +31,7 @@
 
    推送后在无痕窗口打开仓库，确认未登录也能看到代码、README、`docs/prompts/raw/` 与 `docs/technical-report.pdf`。
 
-2. **身份信息**：打开 `docs/technical-report.md`，把封面中的组别/姓名/学校/指导教师填好；再执行：
+2. **身份信息**：组别 A 组 / 姓名 潘欣微 / 学校 广州理工学院已填入 `docs/technical-report.md`；指导教师确定后补填。再执行：
 
    ```bash
    pnpm build:report
@@ -82,6 +82,7 @@ pnpm test:provider
 - [ ] `v0.1` 与 `v1.0` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
+- [ ] 可选：按 `docs/REAL_MODEL_TEST.md` 填 `.env` 后跑 `pnpm test:openai`，确认真实模型可用（会消耗 API 额度）；
 - [ ] 浏览器打开 http://127.0.0.1:8790 看到示例数据，无 console error；
 - [ ] 仓库为 Public；无密钥、无个人网盘链接、无真实学生/教师数据。
 

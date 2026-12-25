@@ -81,9 +81,9 @@
 
 - [x] P08：README、技术报告 PDF（21 页）、Prompt 证据、提交清单、视频脚本、Provider 适配层测试。
 - [x] P09：最终 hash 回填、`v1.0` tag。
-- [ ] 参赛者身份信息：组别/姓名/学校/指导教师，填入 README 与技术报告封面并重新生成 PDF。
+- [x] 参赛者身份信息：组别 A 组 / 姓名 潘欣微 / 学校 广州理工学院 已填入 README 与技术报告封面；指导教师待定。
 - [ ] P04：3 条人类现场 Prompt 链的原始录屏/截图，放入 `docs/prompts/raw/assets/`。
-- [ ] 真实 OpenAI 兼容 Key 的端到端复测（适配层已用本地模拟 OpenAI 服务验证；或确认采用 mock 演示模式）。
+- [ ] 真实 OpenAI 兼容 Key 的端到端复测（适配层已用本地模拟 OpenAI 服务验证；已提供 `pnpm test:openai`，待填 `.env`；或确认采用 mock 演示模式）。
 - [ ] 视频成片 5—8 分钟、1080p、AI 协同段 ≥2 分钟。
 - [ ] 仓库推送到 GitHub/Gitee 并设为 Public；README 填仓库链接。
 

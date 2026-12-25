@@ -16,7 +16,7 @@
 
 - 7 个模块提交是应用跑通后按模块整理的快照，时间集中在 21:32；没有改写时间或伪造历史。更细的执行顺序以原始会话/工具调用为准。
 - P04 的三条人类现场 Prompt 链需要参赛者真实录屏补充；在录制前不能算完成。
-- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 跑通；mock 全链路已通过。Provider 适配层已用本地模拟 OpenAI 服务验证（`pnpm test:provider`：6 题、1 次 JSON 重试、判分、学情解读）。
+- 真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 跑通；mock 全链路已通过。Provider 适配层已用本地模拟 OpenAI 服务验证（`pnpm test:provider`：6 题、1 次 JSON 重试、判分、学情解读），并提供了真实 Key 的 `pnpm test:openai`（待填 `.env`）。
 
 ## 2. 解题有效性与实用价值（25%）
 
@@ -65,7 +65,7 @@
 **边界/待补**：
 
 - 单进程 JSON store，未做并发压测、鉴权、多租户。
-- 真实模型调用未在 CI 中用真实 Key；适配层已用本地模拟 OpenAI 服务验证；mock 模式已通过。
+- 真实模型调用未在 CI 中用真实 Key；适配层已用本地模拟 OpenAI 服务验证；已提供 `pnpm test:openai`；mock 模式已通过。
 - 没有 GitHub Actions CI 文件（本地 `pnpm test`/`pnpm e2e` 已验证；CI 可作为下一步）。
 - 没有 token 级流式；没有服务端 PDF 导出。
 
