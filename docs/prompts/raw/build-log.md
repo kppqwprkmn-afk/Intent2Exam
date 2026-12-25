@@ -17,6 +17,8 @@
 
 ## 2. 模块提交
 
+> 本表的 `P01`—`P07` 是提交编号（与提交信息一致）；`docs/prompts/P01`—`P03` 是功能迭代链编号，两者不是一一对应。映射见 `docs/EVOLUTION.md` 第 3 节。
+
 | 提交 | Prompt | 内容 | 主要文件 |
 |---|---|---|---|
 | `3ab6b9f` | P01 | 工作区、构建链路、环境模板、示例大纲、许可证 | `package.json`、`pnpm-workspace.yaml`、`web/vite.config.ts`、`samples/` |
@@ -26,7 +28,8 @@
 | `fba71b8` | P05 | 后台任务/SSE、逐题生成与重试、客观/主观判分、学情、REST API；`/api/sample` 返回 `examId` | `jobs.ts`、`generation.ts`、`grading.ts`、`routes.ts`、`index.ts` |
 | `bb2a237` | P06 | 纸墨设计系统、工作台、命题工坊、生成现场、学生端、答题报告、班级学情、新建课程弹窗 | `web/src/` |
 | `f188a99` | P07 | 9 个契约/种子单测、Playwright 全链路 E2E、验收截图 | `contract.test.ts`、`scripts/e2e.mjs`、`screenshots/` |
-| P08（文档） | P08 | README、Prompt 索引、EVOLUTION、技术文档与视频脚本 | `docs/`、`README.md` |
+| `0701ff8` | P08 | README、Prompt 索引、EVOLUTION、技术文档、视频脚本、Provider 适配层测试 | `docs/`、`README.md`、`scripts/testing/` |
+| tag `v1.0` | P09 | 最终回填：P08 hash、报告 tag 行、视频脚本文档 hash；用户身份/视频仍待补 | `docs/` |
 
 ## 3. 真实修复记录
 

@@ -2,14 +2,15 @@
 
 > 赛事要求：至少 3 个核心功能迭代的完整 Prompt 链，包含提问、AI 修改建议、引导修复 Bug 的过程；需能导出，不能导出则截图或录屏。
 > 本作品使用 DeepSeek Harness（`deepseek-flash`）；原始会话日志已脱敏导出到 `raw/`。
+> 注意：本文件的 `P01`—`P03` 是**功能迭代 Prompt 链编号**；提交信息里的 `[P01]`—`[P07]` 是**模块提交编号**，两者不是一一对应；映射见 `docs/EVOLUTION.md` 第 3 节。
 
 ## 索引
 
 | 编号 | 主题 | 性质 | 关联提交 | 原始记录 | 视频时间点 |
 |---|---|---|---|---|---|
 | P01 | 选题收敛与方案 A 决策 | **人类原文** | P01—P07（总目标） | `raw/session-transcript.md`、`raw/initial-brief.md` | 待回填 |
-| P02 | 契约与蓝图：把意图编译成结构 | AI 自主执行（人类总目标触发） | `db264f3`、`f08a741`、`f188a99` | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
-| P03 | 生成、判分与端到端：真实 Bug 修复 | AI 自主执行（人类总目标触发） | `1244923`、`fba71b8`、`bb2a237`、`f188a99` | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
+| P02 | 契约与蓝图：把意图编译成结构 | AI 自主执行（人类总目标触发） | `db264f3`（P02）、`f08a741`（P03）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
+| P03 | 生成、判分与端到端：真实 Bug 修复 | AI 自主执行（人类总目标触发） | `1244923`（P04）、`fba71b8`（P05）、`bb2a237`（P06）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
 | P04 | 人类现场 Prompt：视频 AI 协同三条链 | **人类现场输入**（录制后补原始录屏） | 见视频分镜 | `P04-video-ai-collaboration.md`、`docs/video-ai-collaboration-script.md`、`raw/assets/` | 约 2 分 30 秒 |
 
 > 真实性说明：P01 是会话中真实的人类原文；P02/P03 是人类给定总目标后由 AI 自主完成的功能迭代，**不是**人类逐条输入的 Prompt，本文档不把 AI 内部计划伪装成人类原话。P04 是参赛者在视频录屏中现场输入的 Prompt 链，原始录屏与截图由参赛者补充到 `raw/assets/`。这三类证据共同构成“人类定义意图 + AI 自主执行 + 人类验收”的真实链路。

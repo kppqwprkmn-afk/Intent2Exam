@@ -40,7 +40,7 @@ $ pnpm e2e                                          # {"ok": true, "liveScore": 
 
 - `server/src/ai/`、`server/src/jobs.ts`、`server/src/generation.ts`、`server/src/grading.ts`、`server/src/routes.ts`、`server/src/index.ts`；
 - `web/src/` 全部页面与组件；
-- 提交：`1244923`、`fba71b8`、`bb2a237`、`f188a99`；
+- 提交：`1244923`（P04）、`fba71b8`（P05）、`bb2a237`（P06）、`f188a99`（P07）；本链的 P03 是功能迭代链编号，提交编号见括号；
 - 截图：`screenshots/03-generation.png` ~ `09-remedial.png`。
 
 ## 与视频 P04 的关系

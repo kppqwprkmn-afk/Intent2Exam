@@ -198,7 +198,7 @@ pnpm typecheck
 - 测试：`server/src/contract.test.ts`（现有 9 个单测；新增边界测试 hash 待补）。
 - 提交：`f08a741`（P03，契约/蓝图/种子）、`f188a99`（P07，9 个单测与 E2E）。
 - 原始记录：`docs/prompts/raw/build-log.md` 的 P03/P07。
-- 本文档/新增测试的提交 hash：`[待补]`。
+- 本文档的提交 hash：`0701ff8`（P08）；新增边界测试的 hash 待补。
 
 ### 1.8 录屏用字幕/旁白（短句，可直接用）
 
@@ -360,7 +360,7 @@ pnpm test
 - 提交：`1244923`（P04，mock/OpenAI Provider 与 F3 修复）；`fba71b8`（P05，判分/API 调用链）；E2E 在 `f188a99`（P07）。
 - 临时复现脚本：`scripts/tmp-grade-check.ts`（录完删除，不提交）。
 - 正式回归测试（可选）：`server/src/mock.test.ts`；提交 hash `[待补]`。
-- 本文档提交 hash：`[待补]`。
+- 本文档提交 hash：`0701ff8`（P08）；最终回填见 tag `v1.0`。
 
 ### 2.9 录屏用字幕/旁白（短句，可直接用）
 
@@ -496,7 +496,7 @@ pnpm e2e
 - 真实记录：`docs/prompts/raw/build-log.md` 的 F5（P07）。
 - 提交：`bb2a237`（P06，作答报告/页面 UI）；`f188a99`（P07，E2E 与截图）。
 - E2E 产物：`screenshots/e2e-*.png`；README 的 `screenshots/01-*.png`～`10-*.png` 是同一批内容的整理命名。
-- 本文档提交 hash：`[待补]`。
+- 本文档提交 hash：`0701ff8`（P08）；最终回填见 tag `v1.0`。
 
 ### 3.9 录屏用字幕/旁白（短句，可直接用）
 

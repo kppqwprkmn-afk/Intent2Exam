@@ -58,7 +58,7 @@ Tests       9 passed (9)
 
 - `shared/types.ts`、`server/src/contract.ts`、`server/src/fixtures.ts`、`server/src/seed.ts`、`server/src/demoAttempts.ts`；
 - `server/src/contract.test.ts`；
-- 提交：`db264f3`、`f08a741`、`f188a99`。
+- 提交：`db264f3`（P02）、`f08a741`（P03）、`f188a99`（P07）。本链的 P02 是功能迭代链编号，提交编号见括号。
 
 ## 与视频 P04 的关系
 
