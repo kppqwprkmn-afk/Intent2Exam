@@ -83,6 +83,7 @@ pnpm test:provider
 - [ ] `v0.1` 与 `v1.1` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
+- [ ] 干净快照验证：`git archive HEAD` 解压到无依赖/无数据目录后 `pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`；
 - [ ] 可选：按 `docs/REAL_MODEL_TEST.md` 填 `.env` 后跑 `pnpm test:openai`，确认真实模型可用（会消耗 API 额度）；
 - [ ] 浏览器打开 http://127.0.0.1:8790 看到示例数据，无 console error；
 - [ ] 仓库为 Public；无密钥、无个人网盘链接、无真实学生/教师数据。

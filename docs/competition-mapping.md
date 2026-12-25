@@ -10,6 +10,7 @@
 | Prompt 历史完整 | 人类 3 条真实消息、AI 回复、人类选择；原始 `.jsonl` 消息快照；首条赛题全文 | `docs/prompts/raw/`；`initial-brief.md`；`session-messages.jsonl` |
 | 至少 3 个核心迭代 | P01 选题、P02 契约/蓝图、P03 生成/判分/端到端；P04 视频现场三条链待录制 | `docs/prompts/P01...P03`；`docs/video-ai-collaboration-script.md` |
 | 评委可一键复现 | 无 Key 的 mock 模式；固定种子；`pnpm install/build/start`；`pnpm test`/`pnpm e2e` | README 第 3 节；`data/` 删除即可重置 |
+| 干净快照复现 | 无 `node_modules/`、`data/`、`dist/` 的 `git archive HEAD` 通过 install/build/test/e2e；修复 E2E 首屏竞态 | `docs/REPRO_CLEAN_INSTALL.md`；`raw/build-log.md` F8 |
 | 代码非拼接 | 从零新建；旧作品未进入仓库；依赖均为公开基础库 | README 第 11 节；`LICENSE`；`.git` 历史 |
 
 **边界/待补**：

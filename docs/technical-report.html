@@ -725,6 +725,7 @@ $ pnpm test:openai   # 可选：真实 Key；需先填 .env
 <li><code>scripts/e2e.mjs</code>：独立端口 8791 + <code>data-e2e</code>，真实 Chrome 走完“解析意图 → 生成 → 发布 → 学生 54 分 → 班级学情 → 补偿卷 → 新建课程”。</li>
 <li><code>scripts/testing/fake-openai-test.mjs</code>：本地模拟 OpenAI 服务，验证真实模式适配层与 JSON 重试。</li>
 <li><code>scripts/testing/real-openai-smoke.mjs</code>：真实 Key 端到端验收脚本（<code>pnpm test:openai</code>），待填入 <code>.env</code> 后运行；使用独立数据目录，不打印 Key。</li>
+<li>干净快照：在无 <code>node_modules/</code>、<code>data/</code>、<code>dist/</code> 的 <code>git archive HEAD</code> 中完成 <code>pnpm install --frozen-lockfile → pnpm build → pnpm test → pnpm e2e</code>；9/9 与 E2E 通过。详见 <code>docs/REPRO_CLEAN_INSTALL.md</code>；期间发现并修复 E2E 首屏标题等待竞态（F8）。</li>
 </ul>
 <h2>4.3 Git 演进与真实性</h2>
 <ul>

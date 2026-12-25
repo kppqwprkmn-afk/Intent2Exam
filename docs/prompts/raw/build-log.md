@@ -32,6 +32,9 @@
 | tag `v1.0` | P09 | 最终回填：P08 hash、报告 tag 行、视频脚本文档 hash；用户身份/视频仍待补 | `docs/` |
 | `c5a2698` | P10 | 身份回填；真实 Key 验收脚本 `pnpm test:openai` 与说明 | `docs/REAL_MODEL_TEST.md`、`scripts/testing/` |
 | tag `v1.1` | P11 | 版本号、报告 tag、EVOLUTION 最终回填 | `docs/`、`README.md` |
+| `ce62b5a` | P12 | 视频字卡：开场/AI 复盘说明/片尾 | `video/cards/` |
+| `046df6b` | P13 | b-roll 截图索引、7:50 剪辑时间线 | `video/contact-sheet.png`、`video/EDITING.md` |
+| P14（本批） | P14 | 干净快照 install/build/test/e2e；修复 E2E 首屏标题等待竞态（F8） | `scripts/e2e.mjs`、`docs/REPRO_CLEAN_INSTALL.md` |
 
 ## 3. 真实修复记录
 
@@ -80,6 +83,13 @@
 - 修复：仅 mock 模式在每题前后加入 320/220/240ms 的演示节奏；真实模型不加任何人为延迟。
 - 验证：`screenshots/03-generation.png` 显示 37% 进度与 2/6 题已落盘。
 
+### F8 · 干净快照下 E2E 首屏 h1 竞态
+
+- 现象：把 `git archive HEAD` 解压到无 `node_modules/`、`data/`、`dist/` 的干净目录，执行 `pnpm install --frozen-lockfile → pnpm build → pnpm test → pnpm e2e`。安装、构建、9/9 单测通过；E2E 在“工作台 → 开始命题”后报 `未进入命题工坊`。工作区里同一 E2E 可通过。
+- 根因：E2E 在 `waitForLoadState('networkidle')` 后立即读第一个 `<h1>`；干净环境首帧/数据加载存在竞态，读到的是标题尚未渲染的状态。不是产品 Bug，是测试等待条件不充分。
+- 修复：改为显式等待一级标题 `/命题契约/`（`timeout: 15000`）；新建课程后的同类断言也改为等待标题。
+- 验证：修复后重跑干净快照 E2E 通过（`{ok:true, liveScore:"54"}`）；详见 `docs/REPRO_CLEAN_INSTALL.md`。
+
 ## 4. 验证记录
 
 ```text
@@ -102,6 +112,7 @@ $ pnpm e2e
 - 示例班级：78 / 65 / 94，平均 79，薄弱点 `kp_mvt`、`kp_indef`、`kp_limits`。
 - 新卷流程（E2E）：生成新卷 → 学生示例作答 54 分 → 补充 3 份演示班级 → 4 份作答 / 平均 72.8 / 2 个薄弱点 / 3 题补偿卷。`screenshots/check-exam.png` 是 F4 修复前（0% 进度）的证据，不用于视频。
 - 实测截图：`screenshots/01-dashboard.png` ~ `10-new-course.png`。
+- 干净快照复现：无 `node_modules/`、`data/`、`dist/` 的 `git archive HEAD` 完成 `pnpm install --frozen-lockfile → build → test → e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`。
 
 ## 5. 人类 / AI 分工
 

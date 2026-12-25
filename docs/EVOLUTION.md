@@ -19,7 +19,8 @@
 | 22:xx | 最终提交版 | P11（tag `v1.1`） | P08 | 版本号/报告 tag/EVOLUTION 最终回填 | tag `v1.1` |
 | 22:xx | 视频字卡 | P12 | — | 3 张 1920×1080 字卡、HTML 源与生成脚本 | 尺寸/视觉检查 |
 | 22:xx | 视频剪辑材料 | P13 | — | 1920×1080 截图索引、剪辑时间线 | 尺寸/视觉检查 |
-| 录制后 | 视频与原始录屏 | P14 起 | P04 | 人类现场 3 条 Prompt 链录屏、原始截图 | 待录制 |
+| 22:xx | 干净快照验证 | P14 | — | 无依赖/无数据快照 install/build/test/e2e；修复 E2E 首屏标题等待竞态（F8） | 9/9；E2E `ok:true`；`docs/REPRO_CLEAN_INSTALL.md` |
+| 录制后 | 视频与原始录屏 | P15 起 | P04 | 人类现场 3 条 Prompt 链录屏、原始截图 | 待录制 |
 
 ## 2. 基线说明
 
@@ -45,7 +46,8 @@
 | P11（tag `v1.1`） | P11 | 最终提交版 | 版本号、报告 tag、EVOLUTION 版本表回填 | tag `v1.1` |
 | P12 | — | 视频字卡 | `video/cards/` 3 张 1920×1080 字卡、`cards.html`、`build-video-cards.mjs` | PNG 尺寸；视觉检查 |
 | P13 | — | 视频剪辑材料 | `video/contact-sheet.png`、`video/EDITING.md`、截图索引 HTML/脚本 | 尺寸/视觉检查 |
-| P14（待录制） | P04 | 视频与原始录屏 | 3 条现场 Prompt 链录屏/截图、视频成片 | 视频时长/清晰度检查 |
+| P14 | — | 复现验证与测试修复 | E2E 首屏标题等待竞态修复；`docs/REPRO_CLEAN_INSTALL.md` | 干净快照 install/build/test/e2e |
+| P15（待录制） | P04 | 视频与原始录屏 | 3 条现场 Prompt 链录屏/截图、视频成片 | 视频时长/清晰度检查 |
 
 ## 4. 未采纳的 AI 建议
 
@@ -94,6 +96,7 @@
 - [x] P11：版本号、报告 tag、EVOLUTION 回填、`v1.1` tag。
 - [x] 视频字卡：开场、AI 复盘说明、片尾，3 张 1920×1080 PNG + 生成脚本。
 - [x] 视频剪辑材料：b-roll 截图索引、7:50 剪辑时间线。
+- [x] 干净快照复现：无依赖/无数据 `git archive HEAD` 通过 install/build/test/e2e；修复 E2E 首屏竞态（F8）。
 - [x] 参赛者身份信息：组别 A 组 / 姓名 潘欣微 / 学校 广州理工学院 已填入 README 与技术报告封面；指导教师待定。
 - [ ] P04：3 条人类现场 Prompt 链的原始录屏/截图，放入 `docs/prompts/raw/assets/`。
 - [ ] 真实 OpenAI 兼容 Key 的端到端复测（适配层已用本地模拟 OpenAI 服务验证；已提供 `pnpm test:openai`，待填 `.env`；或确认采用 mock 演示模式）。

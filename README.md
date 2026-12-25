@@ -131,6 +131,8 @@ Provider     {"ok": true, "mode": "openai", "questions": 6, "generateQuestionCal
 
 `pnpm test:openai` 是**真实 Key**的端到端验收（可选，会消耗 API 额度）：先按 `docs/REAL_MODEL_TEST.md` 填好 `.env`，再运行。脚本不打印 Key，使用独立 `data-real-smoke/`，不会污染演示数据。
 
+干净快照验证记录见 [docs/REPRO_CLEAN_INSTALL.md](docs/REPRO_CLEAN_INSTALL.md)：从 `git archive HEAD`（无 `node_modules/`、`data/`、`dist/`）执行 install/build/test/e2e，9/9 与 E2E 均通过；其中发现并修复了 E2E 首屏标题等待竞态（F8）。
+
 ### 3.6 预期结果
 
 | 检查项 | 预期 |

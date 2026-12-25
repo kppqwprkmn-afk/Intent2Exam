@@ -70,7 +70,8 @@ try {
   await page.getByRole('link', { name: /开始命题/ }).click();
   await page.waitForURL(/\/studio\//);
   await page.waitForLoadState('networkidle');
-  assert((await page.locator('h1').first().innerText()).includes('命题契约'), '未进入命题工坊');
+  // 等页面真正渲染出标题，避免在 loading/首帧时读到空 h1（干净安装下偶发）。
+  await page.getByRole('heading', { level: 1, name: /命题契约/ }).waitFor({ timeout: 15000 });
 
   // 2. 解析意图 → 契约自检通过 → 生成
   await page.getByRole('button', { name: '解析为契约' }).click();
@@ -131,7 +132,7 @@ try {
   await page.getByRole('button', { name: '保存并开始命题' }).click();
   await page.waitForURL(/\/studio\//, { timeout: 10000 });
   await page.waitForLoadState('networkidle');
-  assert((await page.locator('h1').first().innerText()).includes('命题契约'), '新建课程后未进入命题工坊');
+  await page.getByRole('heading', { level: 1, name: /命题契约/ }).waitFor({ timeout: 15000 });
 
   if (errors.length) throw new Error(`浏览器 console error：${errors.join(' | ')}`);
   console.log(
