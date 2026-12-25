@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>题契 Intent2Exam · 技术文档</title>
+    <style>/* 用途：技术文档 PDF 的打印样式。与产品 UI 同一套纸墨/朱砂语言，但为 A4 阅读优化。 */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: #1d1a15;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.72;
+  background: #fffdf8;
+}
+
+h1 {
+  margin: 0 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 1pt solid #dcd2c0;
+  color: #1d1a15;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  font-size: 22pt;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  page-break-after: avoid;
+}
+
+h2 {
+  margin: 7mm 0 2.5mm;
+  color: #1d1a15;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  font-size: 15pt;
+  line-height: 1.3;
+  page-break-after: avoid;
+}
+
+h3 {
+  margin: 5mm 0 2mm;
+  color: #3a342b;
+  font-size: 11.6pt;
+  font-weight: 700;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 2.6mm;
+  text-align: justify;
+  orphans: 3;
+  widows: 3;
+}
+
+ul,
+ol {
+  margin: 0 0 2.8mm;
+  padding-left: 6mm;
+}
+
+li {
+  margin-bottom: 1.1mm;
+}
+
+strong {
+  color: #1d1a15;
+}
+
+a {
+  color: #b64a2b;
+  text-decoration: none;
+}
+
+blockquote {
+  margin: 3mm 0;
+  padding: 3mm 4mm;
+  border-left: 1.2pt solid #b64a2b;
+  background: #faf5e9;
+  color: #3a342b;
+  font-size: 9.6pt;
+}
+
+code {
+  padding: 0.2mm 1mm;
+  border-radius: 1mm;
+  background: #f1ebdf;
+  color: #5b3a20;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 8.4pt;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 3mm 0 4mm;
+  padding: 3mm 3.5mm;
+  border: 0.3pt solid #dcd2c0;
+  border-radius: 1.6mm;
+  background: #f4f0e6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  page-break-inside: avoid;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  font-size: 8.2pt;
+  line-height: 1.55;
+}
+
+table {
+  width: 100%;
+  margin: 3mm 0 4mm;
+  border-collapse: collapse;
+  font-size: 8.8pt;
+  line-height: 1.55;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  padding: 1.8mm 2mm;
+  border: 0.3pt solid #dcd2c0;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background: #f0e9dc;
+  color: #3a342b;
+  font-weight: 700;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+figure {
+  margin: 4mm 0 5mm;
+  page-break-inside: avoid;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.3pt solid #dcd2c0;
+  border-radius: 1.6mm;
+}
+
+figcaption {
+  margin-top: 1.5mm;
+  color: #7e7464;
+  font-size: 8pt;
+  line-height: 1.5;
+}
+
+.page-break {
+  height: 0;
+  page-break-after: always;
+  break-after: page;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 230mm;
+  padding: 20mm 18mm 14mm;
+  border-radius: 2mm;
+  overflow: hidden;
+  color: #f4ead8;
+  background-color: #1d1812;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 0.7px, transparent 0.7px);
+  background-size: 5mm 5mm;
+}
+
+.cover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cover-eyebrow {
+  color: #c9a45a;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.cover-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15mm;
+  height: 15mm;
+  border: 1.4pt solid #c86a45;
+  border-radius: 2mm;
+  color: #e0a074;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 23pt;
+  font-weight: 700;
+  transform: rotate(-6deg);
+  box-shadow: inset 0 0 0 1pt rgba(200, 106, 69, 0.15);
+}
+
+.cover h1 {
+  margin: 22mm 0 0;
+  padding: 0;
+  border: 0;
+  color: #f7efdf;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 34pt;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cover-sub {
+  margin: 4mm 0 0;
+  color: #e6c994;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 16pt;
+  letter-spacing: 0.01em;
+}
+
+.cover-kicker {
+  margin: 8mm 0 0;
+  color: #b9a78b;
+  font-size: 9pt;
+  letter-spacing: 0.3em;
+}
+
+.cover-rule {
+  width: 28mm;
+  height: 1pt;
+  margin: 7mm 0;
+  background: #b64a2b;
+}
+
+.cover-meta {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 8.6pt;
+  line-height: 1.5;
+}
+
+.cover-meta th,
+.cover-meta td {
+  padding: 2.2mm 0;
+  border: 0;
+  border-bottom: 0.2pt solid #3a2f22;
+  background: transparent;
+  color: #d9c9b0;
+  vertical-align: top;
+}
+
+.cover-meta th {
+  width: 25mm;
+  color: #b9a78b;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cover-date {
+  margin-top: auto;
+  padding-top: 8mm;
+  color: #b9a78b;
+  font-size: 8pt;
+  letter-spacing: 0.1em;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
+</style>
+  </head>
+  <body><div class="cover">
+  <div class="cover-top">
+    <span class="cover-eyebrow">NATIONAL FINAL · VIBE CODING</span>
+    <span class="cover-seal">契</span>
+  </div>
+  <h1>题契 Intent2Exam</h1>
+  <p class="cover-sub">把命题意图，写进一张可校验的卷子</p>
+  <p class="cover-kicker">技术文档</p>
+  <div class="cover-rule"></div>
+  <table class="cover-meta">
+    <tr><th>赛事</th><td>全国高校 Vibe Coding 开发挑战赛 · 国赛</td></tr>
+    <tr><th>参赛组别</th><td>________</td></tr>
+    <tr><th>参赛选手</th><td>________</td></tr>
+    <tr><th>学校</th><td>________</td></tr>
+    <tr><th>指导教师</th><td>________（如有）</td></tr>
+    <tr><th>作品版本</th><td>v1.0（可运行基线 v0.1，2026-12-25）</td></tr>
+    <tr><th>技术栈</th><td>React 18 · Vite 6 · TypeScript · Express 4 · JSON store · SSE · KaTeX</td></tr>
+    <tr><th>开发 AI</th><td>DeepSeek Harness（deepseek-flash）</td></tr>
+    <tr><th>运行时 AI</th><td>mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）</td></tr>
+  </table>
+  <p class="cover-date">2026 年 12 月</p>
+</div>
+<div class="page-break"></div><h1>摘要</h1>
+<p>高校教师出一份覆盖面、难度、分值都合理的卷子通常要 2—4 小时；通用 AI 出题“像题但不贴大纲、结构不可控、不可溯源”；学生只拿到分数，看不到错因和下一步；教师也看不到班级在知识点上的掌握结构。<strong>题契 Intent2Exam</strong> 把“命题”拆成一条可审计的流水线：教师用自然语言描述意图，系统把它编译成可编辑、可校验的 <code>ExamContract</code>；服务端再把契约编译成题目蓝图，锁定题型、分值、知识点和难度；AI 只负责填写每道题的题干、选项、答案、解析与评分细则；单题与整卷通过三层校验后才允许发布。学生作答后，客观题由规则引擎判分，简答题由 AI 按 rubric 判分；班级掌握热力图把作答聚合到知识点，教师可一键生成只覆盖薄弱点的补偿卷。</p>
+<p>本作品的核心不是“让 AI 生成更多题”，而是<strong>让 AI 在结构约束下生成可验证的题</strong>。围绕这一点，我们做了五层分离（意图 / 契约 / 蓝图 / 内容 / 发布）、最大余数难度分配、逐题生成与失败修复、SSE 生成现场、确定性 mock 演示引擎、真实 OpenAI 兼容 Provider、9 个单测与真实 Chrome 全链路 E2E。默认 <code>AI_MODE=mock</code> 时，评委不需要任何 API Key、不需要联网，10 分钟内即可走完“大纲 → 契约 → 生成 → 发布 → 学生作答 → 学情 → 补偿卷”的完整闭环；切换 <code>AI_MODE=openai</code> 即可接入真实模型。</p>
+<blockquote>
+<p>关键词：意图控制、命题契约、题目蓝图、结构锁定、校验修复、可复现、SSE、教育测评</p>
+</blockquote>
+<div class="page-break"></div><h1>目录</h1>
+<ol>
+<li>作品定位与问题定义</li>
+<li>意图控制策略</li>
+<li>架构设计</li>
+<li>可复现性论证</li>
+<li>产品体验与关键界面</li>
+<li>工程质量、验证与安全</li>
+<li>评审对照</li>
+<li>结论与下一步</li>
+</ol>
+<p>附录 A　复现命令与测试结果<br>附录 B　关键文件、提交与证据索引</p>
+<div class="page-break"></div><h1>1. 作品定位与问题定义</h1>
+<h2>1.1 用户与场景</h2>
+<ul>
+<li><strong>教师 / 助教</strong>：需要在期中、随堂测验、补考或分层练习中快速出一份符合教学大纲的卷子。</li>
+<li><strong>学生</strong>：需要知道“哪道题错了、错在哪个知识点、下一步练什么”。</li>
+<li><strong>课程负责人</strong>：需要看到班级在知识点上的掌握结构，而不是只有一个平均分。</li>
+</ul>
+<p>典型场景：一门高等数学（上）课程，有 5 个核心知识点；教师希望出一份 100 分的期中模拟卷，单选 4 道每题 10 分、简答 2 道每题 30 分，难度按基础 30%、中等 50%、拔高 20% 分布，覆盖全部知识点，重点考极限与导数。用传统方式，这份卷子需要找题、改题、配分、排版、做答案与评分细则；用通用 AI，教师还要担心它把结构改乱、把题目出到没考的知识点上、公式渲染失败、题目重复，或者根本说不清“为什么这道题在这里”。</p>
+<h2>1.2 现有做法与痛点</h2>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手工组卷</td>
+<td>2—4 小时；难度、覆盖、配分靠经验；修改成本高</td>
+</tr>
+<tr>
+<td>题库拼题</td>
+<td>题库覆盖有限；组卷规则与校本大纲不一定一致；解析/评分细则缺失</td>
+</tr>
+<tr>
+<td>通用 AI 直接生成整卷</td>
+<td>结构漂移（总分、题型、覆盖面）；LaTeX 与选项格式不稳定；失败后整卷重来；来源不可追溯</td>
+</tr>
+<tr>
+<td>通用 AI 只做“题目生成”</td>
+<td>教师仍要手工配分、排版、做答案、做学情；没有闭环</td>
+</tr>
+<tr>
+<td>只看分数</td>
+<td>学生不知道错因；教师不知道知识点级薄弱点；没有补偿练习</td>
+</tr>
+</tbody></table>
+<h2>1.3 本作品的解法</h2>
+<p><strong>把“命题”从一次生成，变成一条可校验的流水线。</strong></p>
+<ol>
+<li>教师粘贴大纲或选择示例课程，系统抽取出可命题知识点。</li>
+<li>教师用自然语言描述意图；AI 把它解析成可编辑的 <code>ExamContract</code>。</li>
+<li>服务端校验契约，并由确定性算法编译出题目蓝图；AI 不能改题型、分值、知识点、难度。</li>
+<li>AI 逐题填充内容；每道题都经过题型格式、选项数量、答案、LaTeX、重复度、评分细则等校验；失败带错误反馈重试。</li>
+<li>整卷校验通过后发布；学生作答；客观题规则判分，简答 AI 按 rubric 判分。</li>
+<li>班级掌握热力图、薄弱点、AI 学情解读；一键生成只覆盖薄弱点的补偿卷。</li>
+</ol>
+<h2>1.4 边界与不做什么</h2>
+<ul>
+<li>不替教师写教学大纲，不做“自动写申报书/论文”。</li>
+<li>不预测奖项，不做高利害考试的自动评分。</li>
+<li>当前版本不做多租户、真实学校数据对接、PDF/DOCX 文件上传（教师可粘贴文本）。</li>
+<li>默认 mock 模式是内置示例题库，不是通用生成器；任意课程/任意意图需切真实模型。</li>
+</ul>
+<h2>1.5 关键结果</h2>
+<p>示例课程“高等数学（上）· 期中冲刺”：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识点</td>
+<td>5 个</td>
+</tr>
+<tr>
+<td>示例试卷</td>
+<td>6 题 / 100 分 / 2 基础 + 3 中等 + 1 拔高</td>
+</tr>
+<tr>
+<td>演示班级</td>
+<td>种子示例卷自带 3 份：78、65、94 分；平均 79。新建卷 + 学生 54 分 + 3 份演示班级（视频流程）则为 4 份 / 72.8 / 2 个薄弱点</td>
+</tr>
+<tr>
+<td>示例作答</td>
+<td>54 / 100；全对 3 题、部分得分 2 题、未得分 1 题</td>
+</tr>
+<tr>
+<td>补偿卷</td>
+<td>2 或 3 题，只覆盖报告中的薄弱知识点</td>
+</tr>
+</tbody></table>
+<h1>2. 意图控制策略</h1>
+<p>这是本作品最核心的部分：<strong>如何让 AI 生成，但不让 AI 失控。</strong></p>
+<h2>2.1 五层分离</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>谁负责</th>
+<th>能否被 AI 改动</th>
+<th>产物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>意图层</td>
+<td>人类</td>
+<td>—</td>
+<td>自然语言“想考什么”</td>
+</tr>
+<tr>
+<td>契约层</td>
+<td>人类确认 + 服务端校验</td>
+<td>AI 只能提议</td>
+<td><code>ExamContract</code></td>
+</tr>
+<tr>
+<td>蓝图层</td>
+<td>服务端确定性算法</td>
+<td>否</td>
+<td><code>BlueprintSlot[]</code></td>
+</tr>
+<tr>
+<td>内容层</td>
+<td>AI</td>
+<td>是</td>
+<td>题干、选项、答案、解析、评分细则</td>
+</tr>
+<tr>
+<td>发布层</td>
+<td>服务端三重校验</td>
+<td>否</td>
+<td>整卷校验通过才可发布</td>
+</tr>
+</tbody></table>
+<p><strong>核心判断</strong>：AI 擅长“写一道题”，不擅长“同时守住总分、题型、知识点覆盖、难度分布、去重、公式与评分细则”。把后者交给服务端的确定性代码，是让 AI 可靠工作的前提。AI 的自由度被压缩到“内容层”，但这不是削弱 AI，而是把 AI 放在最擅长的位置。</p>
+<h2>2.2 自然语言 → 可编辑契约</h2>
+<p>教师输入示例：</p>
+<blockquote>
+<p>出一份 100 分的期中模拟卷：单选题 4 道，每题 10 分；简答题 2 道，每题 30 分。覆盖全部 5 个知识点，难度按基础 30%、中等 50%、拔高 20% 分布；重点考查「极限与连续」和「导数与微分」，不要出现超纲的级数内容。</p>
+</blockquote>
+<p>系统把它解析成：</p>
+<pre><code class="language-json">{
+  &quot;totalScore&quot;: 100,
+  &quot;durationMinutes&quot;: 60,
+  &quot;questionTypes&quot;: [
+    { &quot;type&quot;: &quot;single&quot;, &quot;count&quot;: 4, &quot;scoreEach&quot;: 10 },
+    { &quot;type&quot;: &quot;short&quot;, &quot;count&quot;: 2, &quot;scoreEach&quot;: 30 }
+  ],
+  &quot;difficulty&quot;: { &quot;easy&quot;: 30, &quot;medium&quot;: 50, &quot;hard&quot;: 20 },
+  &quot;coverage&quot;: [
+    { &quot;kpId&quot;: &quot;kp_limits&quot;, &quot;minCount&quot;: 1 },
+    { &quot;kpId&quot;: &quot;kp_derivatives&quot;, &quot;minCount&quot;: 1 },
+    { &quot;kpId&quot;: &quot;kp_mvt&quot;, &quot;minCount&quot;: 1 },
+    { &quot;kpId&quot;: &quot;kp_indef&quot;, &quot;minCount&quot;: 1 },
+    { &quot;kpId&quot;: &quot;kp_def&quot;, &quot;minCount&quot;: 1 }
+  ],
+  &quot;excludedKpIds&quot;: [],
+  &quot;focusKpIds&quot;: [&quot;kp_limits&quot;, &quot;kp_derivatives&quot;],
+  &quot;styleNotes&quot;: &quot;题干简洁、计算量适中；选择题四个选项；简答题写出关键步骤；公式统一用 LaTeX。&quot;
+}
+</code></pre>
+<p>契约不是只读结果：教师可以在表单中修改总分、题型数量/分值、难度百分比、覆盖/重点/排除、风格说明；客户端即时做一次“契约体检”，服务端再做一次严格的语义校验。<strong>AI 提议，教师确认，服务端守门。</strong></p>
+<h2>2.3 服务端编译蓝图</h2>
+<p><code>compileBlueprint</code> 的确定性规则：</p>
+<ol>
+<li>按 <code>questionTypes</code> 顺序展开槽位；</li>
+<li>按 <code>coverage</code> 顺序分配最少题数；</li>
+<li>剩余槽位优先给 <code>focusKpIds</code>，否则在非排除知识点间循环；</li>
+<li>难度按百分比用最大余数法分配；</li>
+<li>生成 6 个槽位（题型、分值、知识点、难度）。</li>
+</ol>
+<p>以 30/50/20、6 道题为例：<code>6 × 30% = 1.8</code>、<code>6 × 50% = 3.0</code>、<code>6 × 20% = 1.2</code>；先取 1/3/1，还剩 1 个，按小数余数最大者给“基础”，得到 <strong>2 基础 / 3 中等 / 1 拔高</strong>。同一契约每次编译出同一蓝图，不依赖模型随机性。</p>
+<h2>2.4 三层校验</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>函数</th>
+<th>检查内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>契约语义</td>
+<td><code>validateContract</code></td>
+<td>总分=题型合计；难度合计 100；覆盖/排除/重点冲突；最少题数不超总题数；知识点存在</td>
+</tr>
+<tr>
+<td>单题内容</td>
+<td><code>validateGeneratedQuestion</code></td>
+<td>题干/答案/解析非空；单选 4 选项、答案 A—D；判断 2 选项；多选字母合法；简答有 rubric；LaTeX 可渲染；选项唯一；题干去重</td>
+</tr>
+<tr>
+<td>整卷结构</td>
+<td><code>validateExamStructure</code></td>
+<td>缺题；总分；知识点覆盖；难度分布；单题校验状态</td>
+</tr>
+</tbody></table>
+<p>校验结果不是“控制台警告”，而是用户可见的状态：单题失败显示原因，整卷失败禁止发布。</p>
+<h2>2.5 失败修复与状态提示</h2>
+<p>生成链路：</p>
+<pre><code class="language-text">AI 生成题目 JSON
+  → zod 校验
+  → 单题业务校验（题型/答案/LaTeX/重复/rubric）
+     ├─ 通过 → 落盘 → SSE question 事件
+     └─ 失败 → SSE validation 事件 → 带校验错误重试（最多 2 次）
+           └─ 仍失败 → question_failed 事件；不落盘该题；整卷 needs_review
+整卷结束 → validateExamStructure → ready / needs_review
+</code></pre>
+<p>“带校验错误重试”是本作品与“让 AI 重写一次”的本质区别：重试 Prompt 会明确告诉模型上一版错在哪里，例如“单选题必须正好有 4 个选项”“答案必须是 A/B/C/D 之一”“$ 符号未成对闭合”“题干与第 2 题高度重复”。模型面对的是可执行的问题清单，而不是一句“再来一次”。</p>
+<p>前端通过 SSE 展示任务时间线、进度、蓝图、逐题落盘、失败原因与整卷校验；刷新页面会通过 SSE replay 恢复现场。mock 模式只加 320/220/240ms 的演示节奏，方便录屏看清状态流转；真实模型不加人为延迟。</p>
+<h2>2.6 上下文与 Prompt 设计</h2>
+<table>
+<thead>
+<tr>
+<th>AI 调用</th>
+<th>上下文</th>
+<th>约束</th>
+<th>输出校验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大纲解析</td>
+<td>课程名 + 大纲文本</td>
+<td>5—8 个知识点、中文、ID 唯一</td>
+<td>zod；重新编号</td>
+</tr>
+<tr>
+<td>意图解析</td>
+<td>课程知识点列表（ID/标题/摘要）+ 教师原话</td>
+<td>只能使用给定 ID；题型分值合计=总分；难度合计 100；覆盖/排除/重点不冲突；JSON</td>
+<td>zod + <code>validateContract</code></td>
+</tr>
+<tr>
+<td>单题生成</td>
+<td>课程、试卷标题、槽位（题型/分值/知识点/难度）、风格、已有题干、上一轮校验错误</td>
+<td>只填内容；题型格式；公式用 <code>$...$</code>；选项唯一；简答 rubric；JSON</td>
+<td>zod + <code>validateGeneratedQuestion</code></td>
+</tr>
+<tr>
+<td>短答判分</td>
+<td>题干、参考答案、评分细则、满分、学生作答</td>
+<td>0—满分；反馈具体；错因标签限定</td>
+<td>zod + clamp</td>
+</tr>
+<tr>
+<td>学情解读</td>
+<td>人数、平均分、知识点掌握度、薄弱点</td>
+<td>引用具体数字；给下一步建议</td>
+<td>失败时回退确定性模板</td>
+</tr>
+</tbody></table>
+<p><strong>上下文控制</strong>：每次生成单题时，只带当前槽位、当前课程知识点和最近 8 条题干（用于去重），不把整份大纲、全部历史对话塞进上下文。这样既减少 token，也降低“模型被无关信息带偏”的概率。</p>
+<h2>2.7 人工干预点</h2>
+<ul>
+<li>大纲抽取的知识点可查看；新建课程时需教师确认后保存。</li>
+<li>自然语言解析出的契约可在表单中逐项修改；客户端即时体检。</li>
+<li>生成中可查看每道题；失败槽位可整卷重试。</li>
+<li>发布前必须整卷校验通过。</li>
+<li>学情报告由教师查看；补偿卷可再次编辑/发布，形成闭环。</li>
+</ul>
+<h2>2.8 与传统“AI 出题”的差异</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>通用 AI 直接出题</th>
+<th>题契</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结构</td>
+<td>模型自由决定</td>
+<td>服务端编译蓝图</td>
+</tr>
+<tr>
+<td>总分/题型</td>
+<td>容易漂移</td>
+<td>契约校验 + 蓝图锁定</td>
+</tr>
+<tr>
+<td>失败处理</td>
+<td>整卷重来</td>
+<td>单题定位、带错误重试</td>
+</tr>
+<tr>
+<td>可解释</td>
+<td>只有题目</td>
+<td>槽位、来源、校验、版本、尝试次数</td>
+</tr>
+<tr>
+<td>学情</td>
+<td>无</td>
+<td>作答 → 掌握度 → 薄弱点 → 补偿卷</td>
+</tr>
+<tr>
+<td>可复现</td>
+<td>依赖模型随机性</td>
+<td>mock 固定、真实模型可选</td>
+</tr>
+</tbody></table>
+<div class="page-break"></div><h1>3. 架构设计</h1>
+<h2>3.1 技术栈</h2>
+<p>React 18 + Vite 6 + TypeScript；Express 4 + Node 24；zod；KaTeX；SSE；JSON store；Vitest；Playwright（Chrome）。</p>
+<h2>3.2 模块与数据流</h2>
+<pre><code class="language-text">Presentation (React/Vite/KaTeX)
+   │ fetch + EventSource
+Interface (Express/zod/SSE)
+   │
+Application
+   ├─ contract: validate / compile / validateGenerated / validateExam / remedial
+   ├─ generation: 蓝图 → 逐题 AI → 校验 → 重试 → 整卷
+   ├─ jobs: 任务/事件/SSE 重放
+   ├─ grading: 客观规则 + 短答 Provider + 掌握度 + 解读
+   ├─ ai: mock | openai
+   └─ db: db.json + jobs.json（原子写）
+</code></pre>
+<p>详细目录见 <code>docs/architecture.md</code>。核心文件：</p>
+<ul>
+<li><code>shared/types.ts</code>：共享契约/题目/试卷/报告/任务事件；</li>
+<li><code>server/src/contract.ts</code>：意图控制的核心；</li>
+<li><code>server/src/generation.ts</code> + <code>jobs.ts</code>：生成现场；</li>
+<li><code>server/src/grading.ts</code>：判分/学情；</li>
+<li><code>server/src/ai/openai.ts</code> + <code>mock.ts</code>：Provider；</li>
+<li><code>web/src/pages/*</code>：教师/学生页面。</li>
+</ul>
+<h2>3.3 数据模型</h2>
+<pre><code class="language-ts">ExamContract {
+  totalScore, durationMinutes,
+  questionTypes: [{ type, count, scoreEach }],
+  difficulty: { easy, medium, hard },       // 百分比合计 100
+  coverage: [{ kpId, minCount }],
+  excludedKpIds, focusKpIds, styleNotes
+}
+BlueprintSlot { index, type, score, kpId, kpTitle, difficulty }
+Question { index, type, score, kpId, difficulty, stem, options, answer,
+           explanation, rubric, validation, origin, attempts, estimatedMinutes }
+Exam { courseId, title, naturalIntent, contract, blueprint, questions,
+       status, validation, jobId, kind, parentExamId }
+Attempt { examId, studentName, answers, results, totalScore, maxScore, live }
+</code></pre>
+<h2>3.4 生成任务状态机与 SSE</h2>
+<pre><code class="language-text">POST /api/exams / /regenerate / /remedial
+  → Exam(status=generating) + Job(type=generate-exam)
+  → 返回 examId + jobId
+  → EventSource /api/jobs/:id/events
+  → replay 已有事件 + 订阅新事件
+  → status → blueprint → [status → question → validation]* → done
+</code></pre>
+<p>事件类型：<code>status / blueprint / question / validation / question_failed / done / error</code>。任务与事件持久化在 <code>data/jobs.json</code>；服务重启时未完成任务标记 failed，不会假装还在运行。</p>
+<p>前端 <code>ExamStudio</code> 对 <code>question</code> 事件按 <code>index</code> 幂等更新，刷新后从 SSE replay 恢复；无 <code>jobId</code> 的示例试卷不显示 0% 进度。</p>
+<h2>3.5 判分与学情</h2>
+<ul>
+<li>客观题：服务端归一化后确定性比较；不调用模型。</li>
+<li>短答：真实模式 AI 按 rubric 判分；mock 模式完全一致直接满分，否则按方法关键词/结果/相似度给比例分；服务端 clamp。</li>
+<li>学情：按知识点聚合 <code>earned/possible</code>；薄弱点为掌握度 &lt;75% 的最多 3 个；班级平均按每份卷子得分率平均。</li>
+<li>补偿契约：1 个薄弱点 → 1 单选 40 + 1 简答 60；2 个薄弱点 → 2 单选 20 + 1 简答 60；复用同一生成/校验/发布链路。</li>
+</ul>
+<h2>3.6 Provider 抽象与 mock/真实</h2>
+<p><code>AiProvider</code> 统一了 <code>analyzeCourse / parseIntent / generateQuestion / gradeShortAnswer / generateInsight</code>。<code>mock</code> 使用内置示例题库与确定性启发式；<code>openai</code> 使用任意 OpenAI 兼容接口，JSON 输出经 zod 校验，解析失败会带错误反馈重试一次，再失败由任务层重试。</p>
+<ul>
+<li><code>AI_MODE=mock</code>：无 Key、无网络可复现；界面明确标注“演示引擎/演示题库”。</li>
+<li><code>AI_MODE=openai</code>：需要 <code>OPENAI_BASE_URL / OPENAI_API_KEY / OPENAI_MODEL</code>；真实模式失败不会静默伪装成功。</li>
+<li>已用本地模拟 OpenAI 服务验证适配层：<code>pnpm test:provider</code>（6 题、1 次 JSON 重试、判分、学情解读）；真实 Key 端到端需参赛者填入 <code>.env</code> 后复测。</li>
+</ul>
+<h2>3.7 持久化与 API</h2>
+<p><code>data/db.json</code>：courses/exams/attempts；<code>data/jobs.json</code>：任务与事件。API 覆盖课程、契约、试卷、发布、作答、个人报告、班级学情、补偿卷与 SSE 任务流。完整 API 表见 <code>docs/architecture.md</code>。</p>
+<h2>3.8 对 AI 生成的工程约束</h2>
+<ul>
+<li>服务端编译结构；AI 只填内容；</li>
+<li>AI 输出必须过 zod + 业务校验；</li>
+<li>LaTeX 必须能被 KaTeX 渲染；</li>
+<li>题干去重；</li>
+<li>真实模型失败有错误态，不静默降级；</li>
+<li>所有示例数据/演示班级在 UI 中标注“演示”；</li>
+<li>不执行 AI 生成的代码/命令；AI 只产出结构化题目 JSON。</li>
+</ul>
+<div class="page-break"></div><h1>4. 可复现性论证</h1>
+<h2>4.1 确定性 mock 与种子</h2>
+<ul>
+<li><code>data/db.json</code> 首次启动写入：1 门示例课程、1 份 6 题示例卷、3 份演示班级作答（78/65/94）。</li>
+<li>mock 引擎无随机数：固定题库、确定性蓝图、确定性判分；同一天同一输入得到同一结果。</li>
+<li><code>data/</code> 删除即可重置；演示班级与示例作答均由公开的 <code>demoAttempts</code> 规则生成。</li>
+</ul>
+<h2>4.2 测试与 E2E</h2>
+<pre><code class="language-text">$ pnpm test
+Test Files  1 passed (1)
+Tests       9 passed (9)
+
+$ pnpm e2e
+{&quot;ok&quot;: true, &quot;liveScore&quot;: &quot;54&quot;}
+浏览器 console error：0
+
+$ pnpm test:provider
+{&quot;ok&quot;: true, &quot;mode&quot;: &quot;openai&quot;, &quot;questions&quot;: 6,
+ &quot;generateQuestionCalls&quot;: 7, &quot;attemptScore&quot;: 80}
+</code></pre>
+<ul>
+<li><code>contract.test.ts</code>：示例契约、6 槽位蓝图（题型/知识点/难度/分值）、总分不一致拒绝、示例题库覆盖、单题校验、非法 LaTeX、种子校验、演示班级分数、补偿契约。</li>
+<li><code>scripts/e2e.mjs</code>：独立端口 8791 + <code>data-e2e</code>，真实 Chrome 走完“解析意图 → 生成 → 发布 → 学生 54 分 → 班级学情 → 补偿卷 → 新建课程”。</li>
+<li><code>scripts/testing/fake-openai-test.mjs</code>：本地模拟 OpenAI 服务，验证真实模式适配层与 JSON 重试。</li>
+</ul>
+<h2>4.3 Git 演进与真实性</h2>
+<ul>
+<li>7 个模块提交：P01 脚手架、P02 领域类型/题库、P03 契约/种子、P04 Provider、P05 任务/API、P06 前端、P07 测试；<code>v0.1</code> 为可运行基线。</li>
+<li>说明：应用是在 2026-12-25 一个连续的 AI 会话中从 0 跑通的；7 个提交是跑通后按模块整理的快照，时间集中在 21:32。我们没有改写提交时间，也没有把 AI 代码伪装成人类手写；更细的真实执行顺序在原始会话记录与工具调用中。</li>
+<li>后续文档、Provider 适配层测试与最终回填继续使用新的增量提交；<code>v1.0</code> 为提交版 tag。</li>
+</ul>
+<h2>4.4 Prompt 证据与原始会话</h2>
+<ul>
+<li><code>docs/prompts/raw/session-transcript.md</code>：从 DeepSeek Harness 会话日志导出的脱敏可读记录；包含人类原文（赛题与作品请求、选择方案 A、子智能体询问）、AI 可见回复与人类选择。</li>
+<li><code>docs/prompts/raw/session-messages.jsonl</code>：机器可读消息快照；<code>initial-brief.md</code> 为完整首条输入；<code>build-log.md</code> 为构建与 7 个真实 Bug 修复记录。</li>
+<li><code>docs/prompts/P01—P03</code>：人类原 Prompt、契约/蓝图迭代、生成/判分/端到端迭代；P02/P03 明确标注为“AI 自主执行迭代”，不冒充人类逐条 Prompt。</li>
+<li><code>docs/prompts/P04</code>（录制后补）：视频中 3 条人类现场 Prompt 链；原始录屏/截图放入 <code>raw/assets/</code>。在录制前不伪造成已完成的人类对话。</li>
+</ul>
+<h2>4.5 10 分钟复现</h2>
+<pre><code class="language-bash">git clone &lt;仓库&gt;
+cd intent2exam
+cp .env.example .env
+pnpm install
+pnpm build
+pnpm start
+# http://127.0.0.1:8790
+</code></pre>
+<p>Node 24.16 / pnpm 11.28.5 / Windows 11 验证；安装依赖后构建约 2 秒（Vite 1.6s + tsup 0.03s，不含依赖下载）；10 分钟内可完成安装、启动、主流程、单测与 E2E。详细排障见 README。</p>
+<h2>4.6 未验证项与风险</h2>
+<ul>
+<li>真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；适配层已用本地模拟服务验证；参赛者需填入 <code>.env</code> 后复测。</li>
+<li>未做真实教师/学生访谈；示例课程、试卷、演示班级为虚构；真实用户验证是建议补充项。</li>
+<li>当前不解析 PDF/DOCX；教师需粘贴大纲文本。</li>
+<li>单进程 JSON store，未做并发压测/多租户/鉴权。</li>
+<li>生成是逐题落盘的状态流，不是 token 级流式；题目质量仍依赖模型与教师复核。</li>
+</ul>
+<div class="page-break"></div><h1>5. 产品体验与关键界面</h1>
+<h2>5.1 主流程</h2>
+<p>工作台 → 开始命题 → 解析意图 → 契约自检 → 生成试卷 → 生成现场 → 发布 → 学生端 → 答题报告 → 班级学情 → 补偿卷。</p>
+<figure>
+  <img src="../screenshots/02-studio.png" alt="命题工坊" />
+  <figcaption>图 1　命题工坊：左侧大纲与知识点，右侧自然语言意图与可编辑契约；客户端即时体检。</figcaption>
+</figure><h2>5.2 生成现场</h2>
+<figure>
+  <img src="../screenshots/03-generation.png" alt="生成现场" />
+  <figcaption>图 2　生成现场：深色面板显示 SSE 任务时间线、进度与命题蓝图；右侧按槽位逐题落盘；单题失败显示原因。</figcaption>
+</figure><h2>5.3 学生端与个人报告</h2>
+<figure>
+  <img src="../screenshots/07-attempt.png" alt="答题报告" />
+  <figcaption>图 3　个人答题报告：54/100；全对/部分/未得分；知识点掌握条；逐题回看与 AI 判分反馈。</figcaption>
+</figure><h2>5.4 班级学情与补偿卷</h2>
+<figure>
+  <img src="../screenshots/08-report.png" alt="班级学情" />
+  <figcaption>图 4　班级学情：知识点 × 学生热力图、薄弱点卡、引用具体数字的 AI 学情解读、一键生成补偿卷。</figcaption>
+</figure><h2>5.5 设计系统</h2>
+<ul>
+<li>纸/墨/朱砂三色；衬线标题 + 无衬线正文；生成现场深色面板与浅色题目卡对比；</li>
+<li>状态徽标（生成中/待发布/待复核/已发布）、AI 模式徽标（演示引擎/真实模型/未配置 Key）；</li>
+<li>空/错/加载态；失败原因列表；打印时隐藏操作栏、保留题目与报告；</li>
+<li>移动端单栏、表格横向滚动、按钮自动换行。</li>
+</ul>
+<div class="page-break"></div><h1>6. 工程质量、验证与安全</h1>
+<h2>6.1 类型、校验与测试</h2>
+<ul>
+<li>TypeScript strict；<code>tsc --noEmit</code> 作为构建一部分；</li>
+<li>API 入参全部经 zod；AI 输出经 zod + 业务校验；</li>
+<li>9 个单测 + E2E + Provider 适配层测试；</li>
+<li>前端 <code>QuestionBody</code> 三模式复用选项/公式/答案渲染；SSE 幂等更新。</li>
+</ul>
+<h2>6.2 安全与数据边界</h2>
+<ul>
+<li>默认绑定 <code>127.0.0.1</code>；单用户本地；</li>
+<li><code>.env</code> 在 <code>.gitignore</code>；Key 只在服务端；前端不接触 Key；</li>
+<li>示例课程/试卷/演示班级为虚构；不存真实学校数据；</li>
+<li>AI 只产出结构化 JSON，不执行 AI 生成的代码/命令；</li>
+<li>真实模型失败有状态；不会静默伪装成功；</li>
+<li>题目数上限 50；单题重试最多 2 次；成本/延迟可观察。</li>
+</ul>
+<h2>6.3 性能与成本</h2>
+<ul>
+<li>单进程、无原生依赖；构建/启动快；</li>
+<li>mock 零外部调用；真实模式按题调用，避免整卷大 JSON 的重复生成；</li>
+<li>蓝图/校验在服务端；单题失败只重试该题，不重跑整卷；</li>
+<li>逐题落盘，刷新/断线可恢复。</li>
+</ul>
+<h2>6.4 已知限制</h2>
+<ul>
+<li>不解析 PDF/DOCX；不支持 OCR；</li>
+<li>单进程 JSON store，未做多用户/并发/权限；</li>
+<li>无 token 级流式；无服务端 PDF 导出（浏览器打印）；</li>
+<li>真实 Key 端到端待复测；</li>
+<li>未做真实用户访谈；</li>
+<li>题目/评分仍需教师复核。</li>
+</ul>
+<div class="page-break"></div><h1>7. 评审对照</h1>
+<table>
+<thead>
+<tr>
+<th>维度（权重）</th>
+<th>证据</th>
+<th>当前边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>过程可复现 25%</td>
+<td>7 个模块提交 + v0.1；原始会话/人类原文；P01—P03；9 单测 + E2E + Provider 测试；10 分钟复现；截图；无伪造历史声明</td>
+<td>7 个提交是跑通后按模块整理的快照；P04 现场录屏待参赛者补充</td>
+</tr>
+<tr>
+<td>实用价值 25%</td>
+<td>教师出卷/学生错因/班级薄弱点的完整闭环；6 题/100 分示例；54 分作答；种子班级 79 / 视频流程 4 份 72.8；补偿卷；打印</td>
+<td>真实教师/学生访谈待补；示例数据虚构</td>
+</tr>
+<tr>
+<td>方法创新 20%</td>
+<td>五层分离；最大余数难度分配；三层校验；失败修复；SSE；补偿契约；mock/真实可切换；学情解读引用数字</td>
+<td>无 token 级流式；无对话式命题教练；真实 Key 质量未评估</td>
+</tr>
+<tr>
+<td>工程质量 15%</td>
+<td>TS strict、zod、模块解耦、JSON 原子写、SSE 重放、单进程、单测/E2E/Provider 测试、错误态</td>
+<td>无多用户/并发/鉴权；无 CI 配置；真实 Key 端到端待复测</td>
+</tr>
+<tr>
+<td>用户体验 15%</td>
+<td>纸墨设计；KaTeX；生成现场；逐题落盘；答题卡；热力图；打印；响应式</td>
+<td>真实可用性测试待补；题目质量依赖模型</td>
+</tr>
+</tbody></table>
+<h2>7.1 创新点总结</h2>
+<ol>
+<li><strong>契约先行</strong>：不是让 AI 直接写卷，而是先把教师意图固化成可编辑、可校验的契约。</li>
+<li><strong>结构锁定</strong>：服务端编译蓝图，AI 只填内容；AI 无法改总分、题型、知识点、难度。</li>
+<li><strong>可修复的生成</strong>：单题校验 + 带错误反馈重试 + 整卷校验；失败可见、可定位、可重试。</li>
+<li><strong>闭环</strong>：出卷 → 作答 → 判分 → 学情 → 补偿卷；补偿卷复用同一契约/蓝图/校验。</li>
+<li><strong>可复现</strong>：确定性 mock + 种子 + 测试 + 原始会话/提交证据；真实模型可选。</li>
+</ol>
+<div class="page-break"></div><h1>8. 结论与下一步</h1>
+<p>题契 Intent2Exam 把“AI 出题”从一次不可控的生成，变成一条可解释、可校验、可修复、可复现的命题流水线。教师保留意图与确认权，AI 负责内容生成，服务端负责结构、校验与状态，学生端与学情端把结果接回教学闭环。</p>
+<p>在 48 小时国赛冲刺中，我们选择把有限时间投入到最关键的约束上：<strong>意图控制、结构校验、失败可见、可复现演示、完整闭环</strong>；而不是堆更多页面或功能。当前作品已具备可运行的全栈闭环、可复现的 mock 演示、真实 Provider 适配层、单测/E2E/Provider 测试与真实的 Prompt/构建证据。下一步：</p>
+<ol>
+<li>用真实 OpenAI 兼容 Key 复测真实模式的内容质量与稳定性；</li>
+<li>补 PDF/DOCX 大纲解析、教师题库与人工编辑题目；</li>
+<li>补多用户/并发存储、鉴权、云端部署；</li>
+<li>做真实教师/学生可用性验证，完善题目难度与评分校准；</li>
+<li>把视频中的 3 条现场 Prompt 链与原始录屏补入 <code>docs/prompts/raw/assets/</code>。</li>
+</ol>
+<blockquote>
+<p>契约负责结构，AI 负责内容，校验负责底线，证据负责可复现。</p>
+</blockquote>
+<div class="page-break"></div><h1>附录 A　复现命令与测试结果</h1>
+<pre><code class="language-bash"># 环境：Node &gt;= 20, pnpm &gt;= 9
+pnpm install
+pnpm build
+pnpm start
+# http://127.0.0.1:8790
+
+pnpm test          # 9 个单测
+pnpm e2e           # 独立 8791 + data-e2e + Chrome 全链路
+pnpm test:provider # 本地模拟 OpenAI 服务，验证真实模式适配层
+</code></pre>
+<pre><code class="language-text">Test Files  1 passed (1)
+Tests       9 passed (9)
+E2E          {&quot;ok&quot;: true, &quot;liveScore&quot;: &quot;54&quot;}
+Provider     {&quot;ok&quot;: true, &quot;mode&quot;: &quot;openai&quot;, &quot;questions&quot;: 6,
+              &quot;generateQuestionCalls&quot;: 7, &quot;attemptScore&quot;: 80}
+浏览器 console error：0
+</code></pre>
+<p>真实模式：</p>
+<pre><code class="language-bash">cp .env.example .env
+# AI_MODE=openai
+# OPENAI_BASE_URL=https://api.deepseek.com/v1
+# OPENAI_API_KEY=...
+# OPENAI_MODEL=deepseek-chat
+pnpm start
+</code></pre>
+<h1>附录 B　关键文件、提交与证据索引</h1>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 分钟复现与产品说明</td>
+<td><code>README.md</code></td>
+</tr>
+<tr>
+<td>架构细节/API</td>
+<td><code>docs/architecture.md</code></td>
+</tr>
+<tr>
+<td>Prompt 索引与三条链</td>
+<td><code>docs/prompts/README.md</code>、<code>P01—P04</code></td>
+</tr>
+<tr>
+<td>原始会话/首条赛题/构建记录</td>
+<td><code>docs/prompts/raw/</code></td>
+</tr>
+<tr>
+<td>演进记录/未采纳建议/失败修复</td>
+<td><code>docs/EVOLUTION.md</code></td>
+</tr>
+<tr>
+<td>评审对照</td>
+<td><code>docs/competition-mapping.md</code></td>
+</tr>
+<tr>
+<td>原始截图</td>
+<td><code>screenshots/</code></td>
+</tr>
+<tr>
+<td>测试/验收</td>
+<td><code>server/src/contract.test.ts</code>、<code>scripts/e2e.mjs</code>、<code>scripts/testing/fake-openai-test.mjs</code></td>
+</tr>
+<tr>
+<td>可运行基线</td>
+<td>提交 <code>f188a99</code> / tag <code>v0.1</code></td>
+</tr>
+<tr>
+<td>提交版</td>
+<td>tag <code>v1.0</code>（材料齐套后）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>身份信息（组别/姓名/学校/指导教师）与仓库/视频链接由参赛者最终填写；本报告中的示例数据均为虚构演示数据。</p>
+</blockquote>
+</body>
+</html>

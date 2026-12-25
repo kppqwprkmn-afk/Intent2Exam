@@ -4,6 +4,7 @@ server/dist/
 web/dist/
 data/
 data-e2e/
+data-openai-test/
 .env
 *.log
 .DS_Store

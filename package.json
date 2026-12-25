@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "concurrently -n api,web -c blue,magenta \"tsx watch server/src/index.ts\" \"vite --config web/vite.config.ts\"",
     "build": "tsc --noEmit && vite build --config web/vite.config.ts && tsup server/src/index.ts --format esm --out-dir server/dist --clean",
+    "build:report": "node scripts/build-report.mjs",
     "start": "node server/dist/index.js",
     "preview": "pnpm build && pnpm start",
     "test": "vitest run",
+    "test:provider": "node scripts/testing/fake-openai-test.mjs",
     "typecheck": "tsc --noEmit",
     "e2e": "node scripts/e2e.mjs"
   },
@@ -32,6 +34,7 @@
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
+    "marked": "^18.4.4",
     "playwright-core": "^1.49.1",
     "tsup": "^8.3.5",
     "tsx": "^4.19.2",
