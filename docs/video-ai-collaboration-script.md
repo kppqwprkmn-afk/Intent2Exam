@@ -511,7 +511,7 @@ pnpm e2e
 | 1B | F1：`chatJson<T>` 用 `ZodType<T>` 导致 `analyzeCourse/parseIntent/generateQuestion` 返回 `unknown` | `server/src/ai/openai.ts` 的 `chatJson`（约 133—159 行） | 当前代码 review：解释 `ZodType<T>` → `unknown` 的原因，当前 `T extends z.ZodTypeAny` + `Promise<z.infer<T>>` 为什么能推断；可用临时分支回退签名重现 `tsc` 报错 | `pnpm typecheck`、`pnpm test` |
 | 3B | F2：`GET /api/sample` 漏返回 `examId`，工作台「查看示例试卷」入口不显示 | `server/src/routes.ts` 的 `/api/sample`（约 124—131 行） | 临时分支删掉 `examId: SAMPLE_EXAM_ID`，`curl` 看到字段缺失、工作台入口消失；让 AI 补回 | `curl.exe -s http://127.0.0.1:8790/api/sample`；刷新工作台；E2E |
 | 2B | F6：演示作答 q5 的 `x^2` 被当成结果 2 | `web/src/pages/Practice.tsx` 的 `demoAnswer`（约 21—35 行） | 当前代码 review；作为 54 分基线素材，不单独成链 | `pnpm e2e`：`liveScore` 54 |
-| 4B | F4：种子示例试卷显示 0% 进度条 | `web/src/pages/ExamStudio.tsx`（约 500—515 行） | 当前代码 review；用新录屏展示「无任务时隐藏进度条；任务记录才显示进度」 | 页面截图；注意旧 `screenshots/check-exam.png` 仍是修复前状态 |
+| 4B | F4：种子示例试卷显示 0% 进度条 | `web/src/pages/ExamStudio.tsx`（约 500—515 行） | 当前代码 review；用新录屏展示「无任务时隐藏进度条；任务记录才显示进度」 | 页面截图；使用当前 `screenshots/` 的 10 张整理版 |
 
 **1B 替换时的 Prompt 骨架：**
 

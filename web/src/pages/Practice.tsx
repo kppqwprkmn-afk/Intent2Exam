@@ -10,7 +10,7 @@ import {
   Send,
   Sparkles,
 } from 'lucide-react';
-import type { Course, Exam, Question } from '../../../shared/types';
+import type { Exam, Question } from '../../../shared/types';
 import { api, ApiError } from '../api';
 import { Alert } from '../components/Alert';
 import { ErrorState, PageLoading } from '../components/Loading';
@@ -39,7 +39,6 @@ export default function Practice() {
   const { examId = '' } = useParams();
   const navigate = useNavigate();
   const [exam, setExam] = useState<Exam | null>(null);
-  const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -55,7 +54,6 @@ export default function Practice() {
       .then((result) => {
         if (cancelled) return;
         setExam(result.exam);
-        setCourse(result.course);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -118,9 +116,7 @@ export default function Practice() {
         <PageHeader
           backTo={`/exam/${exam.id}`}
           backLabel="返回试卷"
-          eyebrow="STUDENT PRACTICE"
           title={exam.title}
-          subtitle={course?.title}
         />
         <div className="empty-card card">
           <CircleAlert size={26} />
@@ -139,14 +135,8 @@ export default function Practice() {
       <PageHeader
         backTo={`/exam/${exam.id}`}
         backLabel="返回试卷"
-        eyebrow="STUDENT PRACTICE"
         title={exam.title}
-        subtitle={`${course?.title ?? ''} · 建议用时 ${exam.contract.durationMinutes} 分钟 · 共 ${questionCount} 题`}
       />
-
-      <Alert tone="note" title="学生视角">
-        客观题提交后即时判分；简答题由 AI 按评分细则判分。教师端可以查看班级学情与补偿练习。
-      </Alert>
 
       <div className="practice-grid">
         <main className="practice-main">
@@ -164,7 +154,6 @@ export default function Practice() {
                       第 {String(question.index).padStart(2, '0')} 题
                     </span>
                     <span className="tag">{typeLabel(question.type)}</span>
-                    <span className="tag tag-kp">{question.kpTitle}</span>
                   </div>
                   <span className="question-score">{question.score} 分</span>
                 </header>
@@ -184,7 +173,6 @@ export default function Practice() {
         </main>
 
         <aside className="answer-sheet card">
-          <span className="eyebrow">ANSWER SHEET</span>
           <h2>答题卡</h2>
           <div className="answer-sheet-grid">
             {[...exam.questions]
@@ -235,9 +223,6 @@ export default function Practice() {
               {submitting ? 'AI 正在判分…' : '提交答卷'}
             </button>
           </div>
-          <p className="answer-sheet-note">
-            提交后会生成个人答题报告；同一份试卷的作答会进入班级学情与薄弱点分析。
-          </p>
         </aside>
       </div>
     </div>

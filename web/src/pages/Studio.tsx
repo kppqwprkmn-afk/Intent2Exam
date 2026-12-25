@@ -43,13 +43,6 @@ import {
   typeTotal,
 } from '../contractCheck';
 
-const TYPE_HINTS: Record<QuestionType, string> = {
-  single: '四个选项，一个正确',
-  multiple: '四个以上选项，至少两个正确',
-  judge: '正确 / 错误',
-  short: '按关键步骤给分',
-};
-
 export default function Studio() {
   const { courseId = '' } = useParams();
   const navigate = useNavigate();
@@ -62,7 +55,6 @@ export default function Studio() {
   const [intent, setIntent] = useState('');
   const [contract, setContract] = useState<ExamContract | null>(null);
   const [title, setTitle] = useState('');
-  const [note, setNote] = useState('');
   const [serverIssues, setServerIssues] = useState<string[]>([]);
 
   const [parseLoading, setParseLoading] = useState(false);
@@ -213,14 +205,12 @@ export default function Studio() {
     setContract(structuredClone(sample.contract));
     setServerIssues([]);
     setParseError('');
-    setNote('');
   };
 
   const handleParse = async () => {
     if (!course || !contract) return;
     setParseError('');
     setServerIssues([]);
-    setNote('');
     if (intent.trim().length < 5) {
       setParseError('请先写清楚要考什么，至少输入 5 个字符。');
       return;
@@ -230,7 +220,6 @@ export default function Studio() {
       const result = await api.parseIntent(course.id, intent);
       setContract(result.contract);
       setServerIssues(result.issues ?? []);
-      setNote(result.note ?? '');
     } catch (err) {
       setParseError(err instanceof ApiError ? err.message : 'AI 解析意图失败，请稍后重试。');
     } finally {
@@ -270,62 +259,32 @@ export default function Studio() {
   }
 
   const isSample = course.id === sample?.courseId;
-  const totalQuestions = contract.questionTypes.reduce((sum, spec) => sum + spec.count, 0);
 
   return (
     <div className="studio-page">
       <PageHeader
         backTo="/"
-        eyebrow="COURSE WORKSPACE"
-        title="把大纲，变成一份可执行的命题契约。"
-        subtitle={`${course.title} · ${course.knowledgePoints.length} 个知识点 · ${totalQuestions} 道题`}
+        title="命题契约工坊"
       />
-
-      <div className="step-bar">
-        <div className="step is-done">
-          <span>01</span>
-          <div>
-            <strong>读取大纲</strong>
-            <small>知识点已抽取</small>
-          </div>
-        </div>
-        <div className="step is-active">
-          <span>02</span>
-          <div>
-            <strong>对齐意图</strong>
-            <small>编辑命题契约</small>
-          </div>
-        </div>
-        <div className="step">
-          <span>03</span>
-          <div>
-            <strong>生成与校验</strong>
-            <small>AI 只填充内容</small>
-          </div>
-        </div>
-      </div>
 
       <div className="studio-grid">
         <aside className="syllabus-panel card">
           <div className="panel-head">
             <div>
-              <span className="eyebrow">SYLLABUS</span>
               <h2>课程大纲</h2>
             </div>
             <BookOpen size={19} />
           </div>
-          <div className="syllabus">{course.syllabus}</div>
+          <details className="syllabus-details">
+            <summary>查看完整大纲</summary>
+            <div className="syllabus">{course.syllabus}</div>
+          </details>
           <div className="kp-list">
-            <div className="kp-list-head">
-              <span>抽取的知识点</span>
-              <span>{course.knowledgePoints.length} 个</span>
-            </div>
             {course.knowledgePoints.map((kp, index) => (
               <div key={kp.id} className="kp-row">
                 <span className="kp-index">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <strong>{kp.title}</strong>
-                  <p>{kp.summary}</p>
                 </div>
               </div>
             ))}
@@ -336,8 +295,7 @@ export default function Studio() {
           <section className="panel card">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">STEP 01 · INTENT</span>
-                <h2>用一句话说清你要考什么</h2>
+                <h2>命题意图</h2>
               </div>
               {isSample && (
                 <button type="button" className="btn btn-ghost btn-sm" onClick={loadSample}>
@@ -355,7 +313,7 @@ export default function Studio() {
               rows={4}
               value={intent}
               onChange={(event) => setIntent(event.target.value)}
-              placeholder="例如：出一份 100 分的期中模拟卷，单选 4 道每题 10 分，简答 2 道每题 30 分；覆盖全部 5 个知识点；难度 30/50/20；重点考极限与导数。"
+              placeholder="描述要考什么：题型、分值、覆盖、难度、重点。"
             />
             <div className="intent-actions">
               <button
@@ -367,25 +325,15 @@ export default function Studio() {
                 {parseLoading ? <Loader2 size={16} className="spin" /> : <Sparkles size={16} />}
                 {parseLoading ? '正在对齐意图…' : '解析为契约'}
               </button>
-              <span className="intent-hint">
-                AI 只负责理解意图；契约会落到可编辑字段，你可以逐项改。
-              </span>
             </div>
             {parseError && <Alert tone="error" title={parseError} />}
-            {note && (
-              <Alert tone="note" title="演示引擎提示">
-                {note}
-              </Alert>
-            )}
           </section>
 
           <section className="panel card contract-panel">
             <div className="panel-head">
               <div>
-                <span className="eyebrow">STEP 02 · CONTRACT</span>
                 <h2>命题契约</h2>
               </div>
-              <span className="contract-code">LOCKED STRUCTURE</span>
             </div>
 
             <div className="field">
@@ -452,7 +400,6 @@ export default function Studio() {
               <div className="section-head compact">
                 <div>
                   <h3>题型与分值</h3>
-                  <p>题型数量和单题分值由契约锁定，AI 不能改结构。</p>
                 </div>
                 <Clock size={17} />
               </div>
@@ -461,7 +408,6 @@ export default function Studio() {
                   <div className="type-row" key={`${spec.type}-${index}`}>
                     <div className="type-name">
                       <strong>{QUESTION_TYPE_LABELS[spec.type]}</strong>
-                      <small>{TYPE_HINTS[spec.type]}</small>
                     </div>
                     <label className="mini-field">
                       <span>数量</span>
@@ -533,7 +479,6 @@ export default function Studio() {
               <div className="section-head compact">
                 <div>
                   <h3>难度分布</h3>
-                  <p>基础 / 中等 / 拔高按比例分配，合计必须为 100%。</p>
                 </div>
                 <span className={`sum-indicator ${Math.abs(diffSum - 100) < 0.01 ? 'is-ok' : 'is-bad'}`}>
                   合计 {diffSum}%
@@ -567,7 +512,6 @@ export default function Studio() {
               <div className="section-head compact">
                 <div>
                   <h3>知识点覆盖</h3>
-                  <p>勾选必须覆盖的知识点，并设最少题数；“重点”影响额外槽位分配。</p>
                 </div>
                 <Target size={17} />
               </div>
@@ -581,7 +525,6 @@ export default function Studio() {
                     <div className={`kp-config-row ${excluded ? 'is-excluded' : ''}`} key={kp.id}>
                       <div className="kp-config-name">
                         <strong>{kp.title}</strong>
-                        <small>{kp.summary}</small>
                       </div>
                       <div className="kp-config-controls">
                         <label className="check-inline">
@@ -660,18 +603,12 @@ export default function Studio() {
                     <li key={`${issue}-${index}`}>{issue}</li>
                   ))}
                 </ul>
-              ) : (
-                <p>总分、题型、难度、覆盖与排除关系均已自洽。可以交给 AI 生成内容。</p>
-              )}
+              ) : null}
             </div>
 
             {createError && <Alert tone="error" title={createError} issues={createIssues} />}
 
             <div className="contract-actions">
-              <div className="contract-actions-copy">
-                <span className="eyebrow">READY TO GENERATE</span>
-                <p>生成后仍可查看每道题的校验结果与失败原因。</p>
-              </div>
               <button
                 type="button"
                 className="btn btn-primary btn-lg"

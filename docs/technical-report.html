@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>题契 Intent2Exam · 技术文档</title>
-    <style>/* 用途：技术文档 PDF 的打印样式。与产品 UI 同一套纸墨/朱砂语言，但为 A4 阅读优化。 */
+    <style>/* 用途：技术文档 PDF 的打印样式。技术报告保留纸墨/朱砂文档语言；产品界面已改为蓝/红/白 + 绿色成功状态（见 web/src/styles.css）。 */
 
 @page {
   size: A4;
@@ -287,6 +287,116 @@ figcaption {
     background: #fff;
   }
 }
+
+/* ── 蓝/红/白文档主题 ─────────────────────────────────── */
+
+body {
+  color: #111827;
+  background: #ffffff;
+}
+
+h1 {
+  color: #0b3d91;
+  border-bottom-color: #d6e2ff;
+}
+
+h2 {
+  color: #0b3d91;
+}
+
+h3 {
+  color: #344054;
+}
+
+strong {
+  color: #111827;
+}
+
+a {
+  color: #155eef;
+}
+
+blockquote {
+  border-left-color: #e53935;
+  background: #f7faff;
+  color: #344054;
+}
+
+code {
+  background: #f2f6ff;
+  color: #0b44c9;
+}
+
+pre {
+  border-color: #d6e2ff;
+  background: #f7faff;
+}
+
+th,
+td {
+  border-color: #d6e2ff;
+}
+
+th {
+  background: #edf3ff;
+  color: #0b3d91;
+}
+
+figure img {
+  border-color: #d6e2ff;
+}
+
+figcaption {
+  color: #667085;
+}
+
+.cover {
+  background-color: #0b3b8f;
+  background-image: linear-gradient(160deg, #0b3b8f 0%, #155eef 100%);
+  background-size: cover;
+  color: #ffffff;
+}
+
+.cover-eyebrow {
+  color: #dbe7ff;
+}
+
+.cover-seal {
+  border-color: #e53935;
+  background: #e53935;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.cover h1 {
+  color: #ffffff;
+}
+
+.cover-sub {
+  color: #dbe7ff;
+}
+
+.cover-kicker {
+  color: #dbe7ff;
+}
+
+.cover-rule {
+  background: #ff5a4f;
+}
+
+.cover-meta th,
+.cover-meta td {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  color: #eef4ff;
+}
+
+.cover-meta th {
+  color: #cfe0ff;
+}
+
+.cover-date {
+  color: #dbe7ff;
+}
 </style>
   </head>
   <body><div class="cover">
@@ -304,7 +414,7 @@ figcaption {
     <tr><th>参赛选手</th><td>潘欣微</td></tr>
     <tr><th>学校</th><td>广州理工学院</td></tr>
     <tr><th>指导教师</th><td>待定（如有）</td></tr>
-    <tr><th>作品版本</th><td>v1.1（可运行基线 v0.1，2026-12-25）</td></tr>
+    <tr><th>作品版本</th><td>v1.2（可运行基线 v0.1，2026-12-25）</td></tr>
     <tr><th>技术栈</th><td>React 18 · Vite 6 · TypeScript · Express 4 · JSON store · SSE · KaTeX</td></tr>
     <tr><th>开发 AI</th><td>DeepSeek Harness（deepseek-flash）</td></tr>
     <tr><th>运行时 AI</th><td>mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）</td></tr>
@@ -731,7 +841,7 @@ $ pnpm test:openai   # 可选：真实 Key；需先填 .env
 <ul>
 <li>7 个模块提交：P01 脚手架、P02 领域类型/题库、P03 契约/种子、P04 Provider、P05 任务/API、P06 前端、P07 测试；<code>v0.1</code> 为可运行基线。</li>
 <li>说明：应用是在 2026-12-25 一个连续的 AI 会话中从 0 跑通的；7 个提交是跑通后按模块整理的快照，时间集中在 21:32。我们没有改写提交时间，也没有把 AI 代码伪装成人类手写；更细的真实执行顺序在原始会话记录与工具调用中。</li>
-<li>后续文档、Provider 适配层测试与最终回填继续使用新的增量提交；<code>v1.1</code> 为提交版 tag（<code>v1.0</code> 为文档阶段 tag）。</li>
+<li>后续文档、Provider 适配层测试、UI 重做与最终回填继续使用新的增量提交；<code>v1.2</code> 为提交版 tag（<code>v1.1</code> 为 UI 前版本，<code>v1.0</code> 为文档阶段 tag）。</li>
 <li>注意：提交信息里的 <code>[P01]</code>—<code>[P07]</code> 是模块提交编号；<code>docs/prompts/P01</code>—<code>P04</code> 是 Prompt 链/视频编号，二者不是一一对应；映射见 <code>docs/EVOLUTION.md</code> 第 3 节。</li>
 </ul>
 <h2>4.4 Prompt 证据与原始会话</h2>
@@ -742,8 +852,8 @@ $ pnpm test:openai   # 可选：真实 Key；需先填 .env
 <li><code>docs/prompts/P04</code>（录制后补）：视频中 3 条人类现场 Prompt 链；原始录屏/截图放入 <code>raw/assets/</code>。在录制前不伪造成已完成的人类对话。</li>
 </ul>
 <h2>4.5 10 分钟复现</h2>
-<pre><code class="language-bash">git clone &lt;仓库&gt;
-cd intent2exam
+<pre><code class="language-bash">git clone https://github.com/kppqwprkmn-afk/Intent2Exam.git
+cd Intent2Exam
 cp .env.example .env
 pnpm install
 pnpm build
@@ -753,7 +863,7 @@ pnpm start
 <p>Node 24.16 / pnpm 11.28.5 / Windows 11 验证；安装依赖后构建约 2 秒（Vite 1.6s + tsup 0.03s，不含依赖下载）；10 分钟内可完成安装、启动、主流程、单测与 E2E。详细排障见 README。</p>
 <h2>4.6 未验证项与风险</h2>
 <ul>
-<li>真实 OpenAI 兼容 Key 的端到端尚未用真实 Key 运行；适配层已用本地模拟服务验证；已提供 <code>pnpm test:openai</code>，参赛者填入 <code>.env</code> 后复测。</li>
+<li>本次提交按 mock 演示；真实 OpenAI 兼容 Key 模式保留为可选能力，适配层已用本地模拟服务验证；未用真实 Key 做端到端实测（可选脚本 <code>pnpm test:openai</code>）。</li>
 <li>未做真实教师/学生访谈；示例课程、试卷、演示班级为虚构；真实用户验证是建议补充项。</li>
 <li>当前不解析 PDF/DOCX；教师需粘贴大纲文本。</li>
 <li>单进程 JSON store，未做并发压测/多租户/鉴权。</li>
@@ -768,7 +878,7 @@ pnpm start
 </figure><h2>5.2 生成现场</h2>
 <figure>
   <img src="../screenshots/03-generation.png" alt="生成现场" />
-  <figcaption>图 2　生成现场：深色面板显示 SSE 任务时间线、进度与命题蓝图；右侧按槽位逐题落盘；单题失败显示原因。</figcaption>
+  <figcaption>图 2　生成现场：蓝色面板显示 SSE 任务时间线、进度与命题蓝图；右侧按槽位逐题落盘；单题失败显示原因。</figcaption>
 </figure><h2>5.3 学生端与个人报告</h2>
 <figure>
   <img src="../screenshots/07-attempt.png" alt="答题报告" />
@@ -779,7 +889,7 @@ pnpm start
   <figcaption>图 4　班级学情：知识点 × 学生热力图、薄弱点卡、引用具体数字的 AI 学情解读、一键生成补偿卷。</figcaption>
 </figure><h2>5.5 设计系统</h2>
 <ul>
-<li>纸/墨/朱砂三色；衬线标题 + 无衬线正文；生成现场深色面板与浅色题目卡对比；</li>
+<li>蓝/红/白主色，绿色只用于通过、正确、高掌握等成功状态；无衬线标题与正文；生成现场蓝色面板与白色题目卡对比；</li>
 <li>状态徽标（生成中/待发布/待复核/已发布）、AI 模式徽标（演示引擎/真实模型/未配置 Key）；</li>
 <li>空/错/加载态；失败原因列表；打印时隐藏操作栏、保留题目与报告；</li>
 <li>移动端单栏、表格横向滚动、按钮自动换行。</li>
@@ -813,7 +923,7 @@ pnpm start
 <li>不解析 PDF/DOCX；不支持 OCR；</li>
 <li>单进程 JSON store，未做多用户/并发/权限；</li>
 <li>无 token 级流式；无服务端 PDF 导出（浏览器打印）；</li>
-<li>真实 Key 端到端待复测；</li>
+<li>真实 Key 未用于本次提交，按 mock 演示；</li>
 <li>未做真实用户访谈；</li>
 <li>题目/评分仍需教师复核。</li>
 </ul>
@@ -844,11 +954,11 @@ pnpm start
 <tr>
 <td>工程质量 15%</td>
 <td>TS strict、zod、模块解耦、JSON 原子写、SSE 重放、单进程、单测/E2E/Provider 测试、错误态</td>
-<td>无多用户/并发/鉴权；无 CI 配置；真实 Key 端到端待复测</td>
+<td>无多用户/并发/鉴权；无 CI 配置；真实 Key 未用于本次提交</td>
 </tr>
 <tr>
 <td>用户体验 15%</td>
-<td>纸墨设计；KaTeX；生成现场；逐题落盘；答题卡；热力图；打印；响应式</td>
+<td>蓝/红/白设计；KaTeX；生成现场；逐题落盘；答题卡；热力图；打印；响应式</td>
 <td>真实可用性测试待补；题目质量依赖模型</td>
 </tr>
 </tbody></table>
@@ -950,7 +1060,7 @@ pnpm start
 </tr>
 <tr>
 <td>提交版</td>
-<td>tag <code>v1.1</code></td>
+<td>tag <code>v1.2</code></td>
 </tr>
 </tbody></table>
 <blockquote>

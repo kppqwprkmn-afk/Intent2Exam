@@ -20,11 +20,9 @@ import { api, ApiError } from '../api';
 import { Alert } from '../components/Alert';
 import { ErrorState, PageLoading } from '../components/Loading';
 import { PageHeader } from '../components/PageHeader';
-import { StatusBadge } from '../components/StatusBadge';
 import {
   classNames,
   degreeClass,
-  formatDateTime,
   heatClass,
   masteryForAttemptAndKp,
 } from '../utils';
@@ -84,7 +82,6 @@ export default function ClassReport() {
       .sort((a, b) => a.mastery - b.mastery);
   }, [report]);
   const demoCount = attempts.filter((attempt) => !attempt.live).length;
-  const liveCount = attempts.length - demoCount;
   const topScore = attempts.reduce(
     (best, attempt) => (attempt.totalScore > best.totalScore ? attempt : best),
     attempts[0] ?? { totalScore: 0, maxScore: 0 } as Attempt,
@@ -99,7 +96,7 @@ export default function ClassReport() {
       await loadReport();
       setActionMessage(
         result.created
-          ? `已生成 ${result.created} 份演示班级作答，学情报告已更新。`
+          ? `演示班级 ${result.created} 份已生成，学情报告已更新。`
           : '演示班级已存在，报告保持当前数据。',
       );
     } catch (err) {
@@ -135,16 +132,7 @@ export default function ClassReport() {
       <PageHeader
         backTo={`/exam/${exam.id}`}
         backLabel="返回试卷"
-        eyebrow="CLASS REPORT"
         title={exam.title}
-        subtitle={
-          <span className="exam-subtitle">
-            <StatusBadge status={exam.status} />
-            <span>{attempts.length} 份作答</span>
-            <span>班级平均 {report.classAverage.toFixed(1)} 分</span>
-            <span>薄弱知识点 {report.weakKpIds.length} 个</span>
-          </span>
-        }
         actions={
           <>
             <button
@@ -168,9 +156,6 @@ export default function ClassReport() {
                 {generatingDemo ? '正在生成演示班级…' : '补充演示班级'}
               </button>
             )}
-            <Link to={`/exam/${exam.id}`} className="btn btn-ghost">
-              查看试卷
-            </Link>
             <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
               <Printer size={16} />
               打印
@@ -214,7 +199,6 @@ export default function ClassReport() {
             <Sparkles size={19} />
           </div>
           <div>
-            <span className="eyebrow">AI LEARNING INSIGHT</span>
             <h2>学情解读</h2>
           </div>
           <span className="tag tag-demo">AI 生成</span>
@@ -244,9 +228,6 @@ export default function ClassReport() {
                 <span className="weak-mastery">{row.mastery}%</span>
               </div>
               <h3>{row.kpTitle}</h3>
-              <p>
-                {row.questionCount} 道题 · 已得 {row.earned} / {row.possible} 分
-              </p>
               <div className="mastery-track">
                 <span
                   className={degreeClass(row.mastery)}
@@ -261,10 +242,8 @@ export default function ClassReport() {
       <section className="heatmap-card card">
         <div className="panel-head">
           <div>
-            <span className="eyebrow">MASTERY HEATMAP</span>
             <h2>班级掌握热力图</h2>
           </div>
-          <span className="section-note">颜色越深，掌握度越高；空白表示本次未考查</span>
         </div>
         {hasAttempts ? (
           <div className="heatmap-wrap">
@@ -275,7 +254,7 @@ export default function ClassReport() {
                   {attempts.map((attempt) => (
                     <th key={attempt.id}>
                       <span>{attempt.studentName}</span>
-                      <small>{attempt.live ? '学生提交' : '演示班级'}</small>
+                      {!attempt.live && <small>演示班级</small>}
                     </th>
                   ))}
                   <th>班级</th>
@@ -324,12 +303,8 @@ export default function ClassReport() {
       <section className="attempts-card card">
         <div className="panel-head">
           <div>
-            <span className="eyebrow">ATTEMPTS</span>
             <h2>作答明细</h2>
           </div>
-          <span className="section-note">
-            演示班级 {demoCount} 份 · 学生提交 {liveCount} 份
-          </span>
         </div>
         {hasAttempts ? (
           <div className="attempt-list">
@@ -342,7 +317,7 @@ export default function ClassReport() {
                 <div className="attempt-row-who">
                   <strong>{attempt.studentName}</strong>
                   <span>
-                    {attempt.live ? '学生提交' : '演示班级'} · {formatDateTime(attempt.submittedAt)}
+                    {attempt.live ? '学生提交' : '演示班级'}
                   </span>
                 </div>
                 <div className="attempt-row-score">
@@ -364,7 +339,7 @@ export default function ClassReport() {
             ))}
           </div>
         ) : (
-          <p className="empty-text">暂无作答。提交后，每个学生的报告都可以从这里进入。</p>
+          <></>
         )}
       </section>
     </div>

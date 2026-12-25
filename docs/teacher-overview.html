@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>题契 Intent2Exam · 给老师先看</title>
+    <style>/* 用途：给老师先看的 2 页总览 PDF 样式。与产品界面统一为蓝/红/白 + 绿色成功状态。 */
+
+@page {
+  size: A4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: #111827;
+  background: #ffffff;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+  font-size: 9.3pt;
+  line-height: 1.62;
+}
+
+h1 {
+  margin: 4.5mm 0 2mm;
+  padding-left: 3.2mm;
+  border-left: 3.2pt solid #e53935;
+  color: #0b3d91;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 16pt;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  page-break-after: avoid;
+}
+
+h2 {
+  margin: 4mm 0 1.6mm;
+  color: #0b3d91;
+  font-size: 11.5pt;
+  line-height: 1.3;
+  page-break-after: avoid;
+}
+
+h3 {
+  margin: 3mm 0 1.2mm;
+  color: #344054;
+  font-size: 10pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 2mm;
+  text-align: justify;
+  orphans: 3;
+  widows: 3;
+}
+
+ul,
+ol {
+  margin: 0 0 2.2mm;
+  padding-left: 5mm;
+}
+
+li {
+  margin-bottom: 0.8mm;
+}
+
+strong {
+  color: #111827;
+}
+
+a {
+  color: #155eef;
+  text-decoration: none;
+}
+
+blockquote {
+  margin: 2.5mm 0;
+  padding: 2.4mm 3.2mm;
+  border-left: 1.2pt solid #e53935;
+  background: #f7faff;
+  color: #344054;
+  font-size: 8.9pt;
+  page-break-inside: avoid;
+}
+
+code {
+  padding: 0.1mm 0.9mm;
+  border-radius: 1mm;
+  background: #f2f6ff;
+  color: #0b44c9;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 8.2pt;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 2.2mm 0 3mm;
+  padding: 2.6mm 3mm;
+  border: 0.3pt solid #d6e2ff;
+  border-radius: 1.4mm;
+  background: #f7faff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 8.2pt;
+  line-height: 1.5;
+  page-break-inside: avoid;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+}
+
+table {
+  width: 100%;
+  margin: 2.2mm 0 3mm;
+  border-collapse: collapse;
+  font-size: 8.4pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  padding: 1.3mm 1.8mm;
+  border: 0.3pt solid #d6e2ff;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background: #edf3ff;
+  color: #0b3d91;
+  font-weight: 700;
+}
+
+hr {
+  margin: 3mm 0;
+  border: 0;
+  border-top: 0.3pt solid #d6e2ff;
+}
+
+.cover {
+  position: relative;
+}
+</style>
+  </head>
+  <body><div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3b8f 0%,#155eef 100%);color:#ffffff;padding:11mm 12mm;border-radius:3mm;margin-bottom:6mm;">
+  <div style="color:#dbe7ff;font-size:8pt;font-weight:700;letter-spacing:0.18em;">INTENT2EXAM · TEACHER REVIEW · v1.2</div>
+  <div style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;font-size:28pt;font-weight:800;margin-top:7mm;letter-spacing:-0.02em;">题契 Intent2Exam</div>
+  <div style="color:#dbe7ff;font-size:13pt;margin-top:3mm;">给老师先看 · 作品与材料总览</div>
+  <div style="color:#dbe7ff;font-size:8.5pt;margin-top:9mm;line-height:1.7;">全国高校 Vibe Coding 开发挑战赛 · 国赛<br/>A 组 · 潘欣微 · 广州理工学院 · 指导教师：待定（如有）</div>
+  <div style="position:absolute;right:12mm;top:11mm;width:16mm;height:16mm;border:1.5pt solid #ff8a80;border-radius:2mm;display:flex;align-items:center;justify-content:center;color:#ffffff;background:#e53935;font-size:24pt;font-weight:700;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">契</div>
+</div><h1>一句话</h1>
+<p><strong>教师用自然语言描述“想考什么”，系统把它编译成可编辑、可校验的命题契约；服务端锁定题型、分值、知识点、难度，AI 只填题目内容；逐题/整卷校验通过后发布，学生作答、AI 判分、班级学情、薄弱点补偿卷形成闭环。</strong></p>
+<h2>解决什么问题</h2>
+<ul>
+<li>教师手工出卷要 2—4 小时；通用 AI 出题常常不贴大纲、结构不可控、失败后整卷重来。</li>
+<li>学生只拿到一个总分，不知道错在哪个知识点、下一步补什么。</li>
+<li>教师只看到平均分，看不到班级在知识点上的掌握结构。</li>
+</ul>
+<h2>核心闭环</h2>
+<pre><code class="language-text">大纲/知识点 → 自然语言意图 → ExamContract（可编辑）
+→ 服务端编译蓝图（题型/分值/知识点/难度锁定）
+→ AI 逐题生成 → 单题校验 → 失败带原因重试 → 整卷校验
+→ 发布 → 学生作答（客观题规则判分 + 简答按 rubric）
+→ 个人报告 → 班级热力图 → 薄弱点补偿卷
+</code></pre>
+<h2>已验证的结果</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>示例试卷</td>
+<td>6 题 / 100 分 / 5 个知识点 / 2 基础 + 3 中等 + 1 拔高</td>
+</tr>
+<tr>
+<td>示例学生</td>
+<td>54 / 100；全对 3 题、部分 2 题、未得 1 题</td>
+</tr>
+<tr>
+<td>班级（视频流程）</td>
+<td>4 份 / 平均 72.8 / 2 个薄弱点 → 3 题补偿卷</td>
+</tr>
+<tr>
+<td>单测 / E2E</td>
+<td>9/9；<code>{&quot;ok&quot;:true,&quot;liveScore&quot;:&quot;54&quot;}</code>；console error 0</td>
+</tr>
+<tr>
+<td>干净快照</td>
+<td>无 <code>node_modules/</code>、<code>data/</code>、<code>dist/</code> 的 <code>git archive HEAD</code> 通过 install/build/test/e2e</td>
+</tr>
+<tr>
+<td>真实模型适配层</td>
+<td>本地模拟 OpenAI 服务验证通过；本次提交按 mock 演示，不依赖真实 Key</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>54 分是**演示引擎（Mock）**下的整链回归基线，不是真实大模型跑出来的；真实模式下简答判分可能不同。</p>
+</blockquote>
+<div style="page-break-before: always;"></div><h2>当前状态（如实）</h2>
+<ul>
+<li>默认 <code>AI_MODE=mock</code>：无 Key、无网络可复现；界面标“演示引擎/演示题库/演示班级”。</li>
+<li>真实模型模式是同一 Provider 接口，配置 <code>.env</code> 后切换；真实 Key 不在本包内。</li>
+<li>界面已采用蓝/红/白主色 + 绿色成功状态，按评审阅读顺序整理了截图、报告与材料。</li>
+<li>5—8 分钟成片与 AI 协同现场录屏按计划<strong>最后补入</strong>；当前已备齐分镜、录制脚本、字卡、字幕、截图索引、剪辑时间线。</li>
+<li>示例课程、试卷、演示班级为虚构演示数据；没有真实教师/学生访谈。</li>
+<li>不解析 PDF/DOCX；单进程 JSON 存储；未做多租户/鉴权。</li>
+</ul>
+<h2>5 分钟阅读路径</h2>
+<ol>
+<li>本文件 → 2. 技术报告 PDF（<code>01-作品说明与技术文档/</code>）→ 3. 10 张截图（<code>04-截图与验收/</code>）→ 4. Prompt 原始证据（<code>03-AI协同与Prompt原始证据/</code>）→ 5. 复现/测试（<code>05-复现、测试与提交材料/</code>）→ 6. 完整源码/Git（<code>06-源代码仓库（Intent2Exam）/</code>）。</li>
+</ol>
+<h2>文件夹用途</h2>
+<table>
+<thead>
+<tr>
+<th>文件夹</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>00-先看这里（必读）</code></td>
+<td>阅读路径、作品概览、目录说明、参赛者本地配置入口</td>
+</tr>
+<tr>
+<td><code>01-作品说明与技术文档</code></td>
+<td>一页说明 + 21 页技术报告 PDF</td>
+</tr>
+<tr>
+<td><code>02-演示视频与录制素材</code></td>
+<td>分镜、AI 协同脚本、字卡、字幕、截图索引、剪辑时间线；成片最后补入</td>
+</tr>
+<tr>
+<td><code>03-AI协同与Prompt原始证据</code></td>
+<td>P01—P04 Prompt 链、原始会话、构建记录、原始素材目录</td>
+</tr>
+<tr>
+<td><code>04-截图与验收</code></td>
+<td>10 张真实浏览器截图</td>
+</tr>
+<tr>
+<td><code>05-复现、测试与提交材料</code></td>
+<td>干净快照复现、测试、架构、演进、评审对照、提交清单</td>
+</tr>
+<tr>
+<td><code>06-源代码仓库（Intent2Exam）</code></td>
+<td>完整源码 + <code>.git</code> 历史/tags；Public 仓库本体</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>每个子文件夹的用途见 <code>00-先看这里（必读）/01-文件夹用途一览.md</code>；源代码内部保留 <code>server/</code>、<code>web/</code> 等技术目录名以保证构建与导入。</p>
+</blockquote>
+<h2>怎么运行（复现）</h2>
+<pre><code class="language-powershell"># 进入 06-源代码仓库（Intent2Exam）
+pnpm install
+pnpm build
+pnpm start
+# http://127.0.0.1:8790
+</code></pre>
+<p>测试：<code>pnpm test</code>（9/9）、<code>pnpm e2e</code>（<code>{&quot;ok&quot;:true,&quot;liveScore&quot;:&quot;54&quot;}</code>）、<code>pnpm test:provider</code>（本地模拟 OpenAI 服务）。</p>
+<blockquote>
+<p>公开仓库：<a href="https://github.com/kppqwprkmn-afk/Intent2Exam">kppqwprkmn-afk/Intent2Exam</a></p>
+</blockquote>
+</body>
+</html>

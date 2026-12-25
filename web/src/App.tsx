@@ -56,10 +56,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer className="app-footer no-print">
-        <span>题契 Intent2Exam · 意图驱动的命题与测评闭环</span>
-        <span>契约先于生成 · 校验先于发布</span>
-      </footer>
     </div>
   );
 }

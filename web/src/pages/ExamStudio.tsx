@@ -7,7 +7,6 @@ import { Link, useParams } from 'react-router-dom';
 import {
   Check,
   CircleAlert,
-  Clock,
   FileText,
   Loader2,
   Lock,
@@ -23,11 +22,9 @@ import { api, ApiError, openJobStream } from '../api';
 import { Alert } from '../components/Alert';
 import { ErrorState, PageLoading } from '../components/Loading';
 import { PageHeader } from '../components/PageHeader';
-import { StatusBadge } from '../components/StatusBadge';
 import { QuestionBody } from '../components/QuestionBody';
 import {
   classNames,
-  contractTypeText,
   difficultyLabel,
   formatTime,
   typeLabel,
@@ -139,7 +136,6 @@ function PendingCard({
         <div className="question-head-left">
           <span className="question-index">第 {String(slot.index).padStart(2, '0')} 题</span>
           <span className="tag">{typeLabel(slot.type)}</span>
-          <span className="tag">{difficultyLabel(slot.difficulty)}</span>
           <span className="tag tag-kp">{slot.kpTitle}</span>
         </div>
         <div className="question-head-right">
@@ -159,7 +155,6 @@ function PendingCard({
                 <li key={`${issue}-${index}`}>{issue}</li>
               ))}
             </ul>
-            <p className="pending-note">可以点击右上角「重新生成」重试整卷；结构约束不会丢失。</p>
           </>
         ) : generating ? (
           <>
@@ -171,7 +166,6 @@ function PendingCard({
               <Lock size={13} />
               {typeLabel(slot.type)} · {slot.score} 分 · {slot.kpTitle} · {difficultyLabel(slot.difficulty)}
             </div>
-            <p className="pending-note">结构已锁定；AI 只填写题干、选项、答案与解析。</p>
           </>
         ) : (
           <>
@@ -179,7 +173,6 @@ function PendingCard({
               <FileText size={18} />
               {examStatus === 'needs_review' ? '这道题未生成或未通过校验' : '等待生成'}
             </div>
-            <p className="pending-note">可以点击右上角「重新生成」重新调用 AI。</p>
           </>
         )}
       </div>
@@ -194,7 +187,6 @@ function QuestionCard({ question }: { question: Question }) {
         <div className="question-head-left">
           <span className="question-index">第 {String(question.index).padStart(2, '0')} 题</span>
           <span className="tag">{typeLabel(question.type)}</span>
-          <span className="tag">{difficultyLabel(question.difficulty)}</span>
           <span className="tag tag-kp">{question.kpTitle}</span>
           {question.attempts && question.attempts > 1 && (
             <span className="tag tag-demo">经 {question.attempts - 1} 次修复</span>
@@ -224,12 +216,6 @@ function QuestionCard({ question }: { question: Question }) {
         </div>
       </header>
       <QuestionBody question={question} mode="studio" showAnswer />
-      {question.estimatedMinutes && (
-        <footer className="question-card-foot">
-          <Clock size={13} />
-          预计用时 {question.estimatedMinutes} 分钟
-        </footer>
-      )}
     </article>
   );
 }
@@ -391,10 +377,6 @@ export default function ExamStudio() {
   if (error || !exam) return <ErrorState message={error || '试卷不存在。'} />;
 
   const questionByIndex = new Map(exam.questions.map((question) => [question.index, question]));
-  const difficultyCount = exam.blueprint.reduce<Record<string, number>>((acc, slot) => {
-    acc[slot.difficulty] = (acc[slot.difficulty] ?? 0) + 1;
-    return acc;
-  }, {});
   const generatedCount = exam.questions.length;
   const totalCount = exam.blueprint.length;
 
@@ -403,17 +385,7 @@ export default function ExamStudio() {
       <PageHeader
         backTo={`/studio/${exam.courseId}`}
         backLabel="返回命题工坊"
-        eyebrow="EXAM STUDIO"
         title={exam.title}
-        subtitle={
-          <span className="exam-subtitle">
-            <StatusBadge status={exam.status} />
-            <span>{contractTypeText(exam.contract)}</span>
-            <span>
-              {exam.contract.totalScore} 分 · {exam.contract.durationMinutes} 分钟
-            </span>
-          </span>
-        }
         actions={
           <>
             {exam.status === 'published' && (
@@ -466,23 +438,10 @@ export default function ExamStudio() {
       {actionError && <Alert tone="error" title={actionError} />}
       {actionMessage && <Alert tone="success" title={actionMessage} />}
 
-      <div className="exam-contract-strip">
-        <span className="strip-label">契约约束</span>
-        <span className="tag">总分 {exam.contract.totalScore}</span>
-        <span className="tag">时长 {exam.contract.durationMinutes} 分钟</span>
-        <span className="tag">共 {totalCount} 题</span>
-        <span className="tag">
-          基础 {difficultyCount.easy ?? 0} · 中等 {difficultyCount.medium ?? 0} · 拔高{' '}
-          {difficultyCount.hard ?? 0}
-        </span>
-        <span className="tag">覆盖 {exam.contract.coverage.length} 个知识点</span>
-      </div>
-
       <div className="exam-layout">
         <aside className="ai-panel">
           <div className="ai-panel-head">
             <div>
-              <span className="eyebrow">AI GENERATION LOG</span>
               <h2>生成现场</h2>
             </div>
             <span
@@ -507,17 +466,11 @@ export default function ExamStudio() {
                 <span style={{ width: `${progress}%` }} />
               </div>
             </div>
-          ) : (
-            <div className="ai-example-note">
-              <Sparkles size={14} />
-              这份示例试卷来自内置种子数据；新建一份试卷即可看到完整的 AI 运行记录。
-            </div>
-          )}
+          ) : null}
 
           <div className="blueprint-section">
             <div className="blueprint-head">
               <span>命题蓝图</span>
-              <small>{totalCount} 个槽位 · 结构锁定</small>
             </div>
             <div className="blueprint-grid">
               {exam.blueprint.map((slot) => (
@@ -554,11 +507,7 @@ export default function ExamStudio() {
 
         <div className="exam-main">
           {exam.validation?.ok && (
-            <Alert tone="success" title="整卷校验通过">
-              {exam.validation.stats?.questionCount ?? exam.questions.length} 道题 ·{' '}
-              {exam.validation.stats?.totalScore ?? exam.contract.totalScore} 分 · 知识点覆盖完整。
-              {generating ? ' 生成仍在进行中。' : ' 可以发布或继续查看题目。'}
-            </Alert>
+            <Alert tone="success" title="整卷校验通过" />
           )}
           {exam.validation && !exam.validation.ok && (
             <Alert
@@ -567,17 +516,8 @@ export default function ExamStudio() {
               issues={exam.validation.issues}
             />
           )}
-          {!exam.validation && (
-            <Alert tone="note" title={generating ? '生成完成后自动校验整卷' : '尚未进行整卷校验'}>
-              {generating
-                ? '每道题先通过单题校验；全部完成后统一检查总分、知识点覆盖与难度分布。'
-                : '可以点击「重新生成」重新执行生成与校验。'}
-            </Alert>
-          )}
-
           <div className="question-list-head">
             <div>
-              <span className="eyebrow">QUESTIONS</span>
               <h2>题目与校验</h2>
             </div>
             <span>

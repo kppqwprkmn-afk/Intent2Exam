@@ -31,9 +31,7 @@ export function PageHeader({
       )}
       <div className="page-header-main">
         <div className="page-header-copy">
-          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           <h1>{title}</h1>
-          {subtitle && <p>{subtitle}</p>}
         </div>
         {actions && <div className="page-actions no-print">{actions}</div>}
       </div>

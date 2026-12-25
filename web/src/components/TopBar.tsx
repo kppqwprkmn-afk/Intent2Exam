@@ -43,7 +43,6 @@ export function TopBar() {
           <span className="brand-mark">契</span>
           <span className="brand-text">
             <strong>题契</strong>
-            <small>INTENT2EXAM</small>
           </span>
         </Link>
 

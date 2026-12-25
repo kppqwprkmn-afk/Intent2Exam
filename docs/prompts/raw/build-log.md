@@ -36,6 +36,9 @@
 | `046df6b` | P13 | b-roll 截图索引、7:50 剪辑时间线 | `video/contact-sheet.png`、`video/EDITING.md` |
 | `ee6db1a` | P14 | 干净快照 install/build/test/e2e；修复 E2E 首屏标题等待竞态（F8） | `scripts/e2e.mjs`、`docs/REPRO_CLEAN_INSTALL.md` |
 | P15（本批） | P15 | 按 7:50 分镜生成字幕底稿 | `scripts/build-video-subtitles.mjs`、`video/subtitles.srt` |
+| `aea69d7` | P16 | 可见的真实模型配置入口与批处理 | `真实模型配置说明.md`、`填真实模型Key.bat` |
+| `e65460b` | P17 | 修正 raw 会话记录的视频脚本链接 | `docs/prompts/raw/session-transcript.md` |
+| P18（本批） | P18 | 蓝/红/白 + 绿色成功状态；页面简化；报告/两页总览/视频字卡/截图索引统一 | `web/src/`、`screenshots/`、`docs/`、`video/`、`scripts/` |
 
 ## 3. 真实修复记录
 
@@ -63,8 +66,8 @@
 ### F4 · 示例种子试卷显示 0% 进度
 
 - 现象：打开的示例试卷没有后台任务，左侧却显示 0% 进度条和空时间线。
-- 修复：无 `jobId` 时不渲染进度条与时间线，改为“内置种子示例”说明；真实生成任务仍显示 SSE 进度、蓝图、逐题结果与失败校验。
-- 验证：修复前 `screenshots/check-exam.png` 的 0% 进度条不再出现；修复后示例页不显示进度/时间线，真实生成任务显示 SSE 进度（`screenshots/03-generation.png`、`04-exam-ready.png`）。
+- 修复：无 `jobId` 时不渲染进度条与时间线；真实生成任务仍显示 SSE 进度、蓝图、逐题结果与失败校验。
+- 验证：修复后示例页不显示进度/时间线；真实生成任务显示 SSE 进度（`screenshots/03-generation.png`、`04-exam-ready.png`）。
 
 ### F5 · E2E 选择器精确匹配
 
@@ -111,7 +114,7 @@ $ pnpm e2e
 
 - 生成示例：6 题 / 100 分 / 5 个知识点 / 2 基础 + 3 中等 + 1 拔高。
 - 示例班级：78 / 65 / 94，平均 79，薄弱点 `kp_mvt`、`kp_indef`、`kp_limits`。
-- 新卷流程（E2E）：生成新卷 → 学生示例作答 54 分 → 补充 3 份演示班级 → 4 份作答 / 平均 72.8 / 2 个薄弱点 / 3 题补偿卷。`screenshots/check-exam.png` 是 F4 修复前（0% 进度）的证据，不用于视频。
+- 新卷流程（E2E）：生成新卷 → 学生示例作答 54 分 → 补充 3 份演示班级 → 4 份作答 / 平均 72.8 / 2 个薄弱点 / 3 题补偿卷。
 - 实测截图：`screenshots/01-dashboard.png` ~ `10-new-course.png`。
 - 干净快照复现：无 `node_modules/`、`data/`、`dist/` 的 `git archive HEAD` 完成 `pnpm install --frozen-lockfile → build → test → e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`。
 

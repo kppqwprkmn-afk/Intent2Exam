@@ -52,7 +52,7 @@ try {
     displayHeaderFooter: true,
     headerTemplate: '<div></div>',
     footerTemplate:
-      '<div style="width:100%;padding:0 18mm;font-size:8px;color:#7e7464;font-family:Microsoft YaHei,sans-serif;display:flex;justify-content:space-between;align-items:center;"><span>题契 Intent2Exam · 技术文档</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      '<div style="width:100%;padding:0 18mm;font-size:8px;color:#667085;font-family:Microsoft YaHei,sans-serif;display:flex;justify-content:space-between;align-items:center;"><span>题契 Intent2Exam · 技术文档</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     margin: { top: '18mm', bottom: '18mm', left: '18mm', right: '18mm' },
   });
 } finally {

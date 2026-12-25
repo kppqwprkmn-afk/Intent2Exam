@@ -9,6 +9,7 @@
     "dev": "concurrently -n api,web -c blue,magenta \"tsx watch server/src/index.ts\" \"vite --config web/vite.config.ts\"",
     "build": "tsc --noEmit && vite build --config web/vite.config.ts && tsup server/src/index.ts --format esm --out-dir server/dist --clean",
     "build:report": "node scripts/build-report.mjs",
+    "build:overview": "node scripts/build-teacher-overview.mjs",
     "build:cards": "node scripts/build-video-cards.mjs",
     "build:contact": "node scripts/build-video-contact-sheet.mjs",
     "build:subtitles": "node scripts/build-video-subtitles.mjs",

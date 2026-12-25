@@ -19,7 +19,6 @@ export function NewCourseModal({
   const [title, setTitle] = useState('');
   const [syllabus, setSyllabus] = useState('');
   const [knowledgePoints, setKnowledgePoints] = useState<KnowledgePoint[]>([]);
-  const [note, setNote] = useState('');
   const [error, setError] = useState('');
   const [issues, setIssues] = useState<string[]>([]);
   const [analyzing, setAnalyzing] = useState(false);
@@ -36,7 +35,6 @@ export function NewCourseModal({
     try {
       const result = await api.analyzeCourse({ title, syllabus });
       setKnowledgePoints(result.knowledgePoints);
-      setNote(result.note ?? '');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'AI 解析大纲失败，请稍后重试。');
       setIssues(err instanceof ApiError ? err.issues : []);
@@ -74,9 +72,6 @@ export function NewCourseModal({
 
   return (
     <Modal title="新建课程" onClose={onClose} width={760}>
-      <p className="modal-lead">
-        粘贴课程大纲，AI 先抽取 5—8 个可命题知识点；确认后保存为课程，再进入命题契约。
-      </p>
       <div className="field">
         <label htmlFor="new-course-title">课程名称</label>
         <input
@@ -117,11 +112,9 @@ export function NewCourseModal({
         </button>
       </div>
       {error && <Alert tone="error" title={error} issues={issues} />}
-      {note && <Alert tone="note" title="演示提示" >{note}</Alert>}
       {!!knowledgePoints.length && (
         <div className="kp-preview">
           <div className="kp-preview-head">
-            <span className="eyebrow">EXTRACTED KNOWLEDGE POINTS</span>
             <span>{knowledgePoints.length} 个知识点</span>
           </div>
           <div className="kp-preview-grid">
@@ -130,14 +123,6 @@ export function NewCourseModal({
                 <span className="kp-index">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{kp.title}</h3>
-                  <p>{kp.summary}</p>
-                  <div className="kp-keywords">
-                    {kp.keywords.slice(0, 4).map((keyword) => (
-                      <span key={keyword} className="tag">
-                        {keyword}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </article>
             ))}

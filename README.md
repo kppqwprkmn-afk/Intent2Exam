@@ -2,8 +2,8 @@
 
 > 全国高校 Vibe Coding 开发挑战赛 · 国赛作品  
 > 组别：A 组　姓名：潘欣微　学校：广州理工学院　指导教师：待定（如有）  
-> 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.1` 提交版  
-> 仓库：`<GitHub / Gitee Public 链接>`　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（录制后放入）  
+> 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.2` 提交版  
+> 仓库：[kppqwprkmn-afk/Intent2Exam](https://github.com/kppqwprkmn-afk/Intent2Exam)　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（录制后放入）  
 > 开发 AI：DeepSeek Harness（`deepseek-flash`）　运行时 AI：mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）
 
 ![题契工作台](screenshots/01-dashboard.png)
@@ -41,6 +41,7 @@
 3. 进入 **生成现场**：左侧是 SSE 任务时间线与命题蓝图；右侧的 6 个槽位逐题被 AI 填满；单题校验失败会显示原因并自动重试；结束后整卷校验。
 4. 点击 **发布试卷** → **进入学生端** → 点击 **演示：填入示例作答** → **提交答卷** → 看到 `54 / 100` 的个人报告。
 5. 点击 **班级学情** → 点击 **补充演示班级** → 查看热力图、薄弱点和 AI 解读 → 点击 **AI 生成补偿卷** → 看到 3 道针对性练习。
+6. 给老师/评审的材料：先看 [两页总览](docs/teacher-overview.pdf)，再看 [技术报告](docs/technical-report.pdf) 与 [10 张截图](screenshots/)；分镜和录制素材在 [video/](video/)。
 
 > 默认 `AI_MODE=mock`：不需要任何 Key、不需要联网即可走通上述全部流程。界面明确标注“演示引擎/演示题库”，不把 mock 说成真实大模型。
 
@@ -59,8 +60,8 @@
 ### 3.2 启动命令
 
 ```bash
-git clone <仓库地址>
-cd intent2exam
+git clone https://github.com/kppqwprkmn-afk/Intent2Exam.git
+cd Intent2Exam
 cp .env.example .env   # 可选；默认 mock 不需要改
 pnpm install
 pnpm build
@@ -71,8 +72,8 @@ pnpm start
 Windows PowerShell：
 
 ```powershell
-git clone <仓库地址>
-cd intent2exam
+git clone https://github.com/kppqwprkmn-afk/Intent2Exam.git
+cd Intent2Exam
 Copy-Item .env.example .env
 pnpm install
 pnpm build
@@ -114,6 +115,11 @@ pnpm test         # 9 个契约/种子单测
 pnpm e2e          # 启动独立 mock 服务（8791），真实 Chrome 走完整链路
 pnpm test:provider # 本地模拟 OpenAI 服务，验证真实模式适配层/JSON 重试/判分/学情
 pnpm test:openai   # 可选：真实 Key 的端到端验收；需先填 .env，会消耗 API 额度
+# 文档/视频素材重建（通常只在改版时执行）
+pnpm build:report   # 21 页技术报告 PDF
+pnpm build:overview # 2 页老师总览 PDF
+pnpm build:cards    # 3 张 1920×1080 视频字卡
+pnpm build:contact  # 1920×1080 b-roll 截图索引
 ```
 
 预期：
@@ -168,7 +174,7 @@ Provider     {"ok": true, "mode": "openai", "questions": 6, "generateQuestionCal
 
 ![生成现场](screenshots/03-generation.png)
 
-- 左侧深色面板：SSE 任务时间线、进度、命题蓝图；右侧按蓝图槽位逐题出现。
+- 左侧蓝色面板：SSE 任务时间线、进度、命题蓝图；右侧按蓝图槽位逐题出现。
 - 单题校验失败会显示原因（如选项数量、答案格式、LaTeX 不闭合、与已有题重复），并按反馈重试；失败槽位保留“生成失败”状态。
 - 整卷校验检查：缺题、总分、知识点覆盖、难度分布；校验不通过不能发布。
 
@@ -270,7 +276,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 ## 6. 可复现性证据
 
-- **Git**：7 个模块提交（P01—P07）覆盖脚手架、领域类型、契约/种子、AI Provider、生成/判分/API、前端、测试；`v0.1` 为可运行基线。后续文档、验证与身份回填继续以新的小提交推进，`v1.1` 为提交版 tag（`v1.0` 为文档阶段 tag）。
+- **Git**：7 个模块提交（P01—P07）覆盖脚手架、领域类型、契约/种子、AI Provider、生成/判分/API、前端、测试；`v0.1` 为可运行基线。后续文档、验证、身份回填与 UI 重做继续以新的小提交推进，`v1.2` 为提交版 tag（`v1.1` 为 UI 前版本，`v1.0` 为文档阶段 tag）。
 - **编号说明**：提交信息里的 `[P01]`—`[P07]` 是模块提交编号；`docs/prompts/P01`—`P04` 是 Prompt 链/视频编号，两者不是一一对应；映射见 `docs/EVOLUTION.md` 第 3 节。
 - **原始 Prompt**：`docs/prompts/raw/` 包含脱敏的会话消息、首条赛题输入、构建记录与导出说明；原始会话 `.jsonl.zstd` 保留在参赛者本机，评审可索取。
 - **测试**：`server/src/contract.test.ts` 覆盖契约、蓝图、种子、补偿卷；`scripts/e2e.mjs` 覆盖真实 Chrome 全链路（9 个单测 + E2E）。
@@ -284,11 +290,11 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 | 维度（权重） | 本作品的证据 |
 |---|---|
-| 过程可复现性与演进链路（25%） | 7 个模块提交 + v0.1/v1.1；真实会话日志（含人类原文与 AI 回复）；Prompt 链与构建记录；9 个单测 + E2E；10 分钟复现；截图；无伪造历史声明 |
+| 过程可复现性与演进链路（25%） | 7 个模块提交 + v0.1/v1.2；真实会话日志（含人类原文与 AI 回复）；Prompt 链与构建记录；9 个单测 + E2E；10 分钟复现；截图；无伪造历史声明 |
 | 解题有效性与实用价值（25%） | 教师出卷/学生错因/班级薄弱点的完整闭环；示例课程 6 题 100 分；示例作答 54 分；种子班级平均 79 / 视频流程 4 份平均 72.8；薄弱点→补偿卷；可打印/PDF |
 | 方法创新性与意图控制（20%） | “意图 → 契约 → 蓝图 → 内容 → 校验”分层；最大余数难度分配；三层校验；失败逐题修复；SSE 状态；mock/真实模型可切换 |
 | 工程质量与架构设计（15%） | TypeScript strict；zod；契约/生成/判分/Provider 解耦；JSON store 原子写；SSE 重放；单进程交付；错误态；单测 + E2E |
-| 用户体验与产品精细度（15%） | 纸墨/朱砂设计系统；KaTeX 公式；逐题落盘的生成现场；失败原因；学生答题卡；掌握热力图；打印样式；响应式 |
+| 用户体验与产品精细度（15%） | 蓝/红/白设计系统 + 绿色成功状态；KaTeX 公式；逐题落盘的生成现场；失败原因；学生答题卡；掌握热力图；打印样式；响应式 |
 
 ## 8. AI 使用声明
 
@@ -302,7 +308,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 
 - 当前不支持 PDF/DOCX 文件上传；教师可粘贴大纲文本；下一步可接 `mammoth` / `pdf-parse`。
 - mock 模式是内置示例题库，不是通用生成器；任意课程/任意意图需切真实模型。
-- 真实模型模式尚未用真实 Key 在本仓库跑端到端；已通过本地模拟 OpenAI 服务验证适配层（`pnpm test:provider`，6 题、1 次 JSON 重试、判分、学情解读），并提供了 `pnpm test:openai`；参赛者填入 `.env` 后复测。
+- 本次提交按 mock 演示；真实模型模式是可选能力，适配层已通过本地模拟 OpenAI 服务验证（`pnpm test:provider`，6 题、1 次 JSON 重试、判分、学情解读），并提供 `pnpm test:openai`；未用真实 Key 做端到端实测。
 - 单进程 JSON 存储，面向本机单用户；未做并发压测、鉴权、多租户与云端部署。
 - 未做真实教师/学生访谈；示例课程、演示班级为虚构数据。真实用户验证是提交前建议补充项。
 - 题目生成是“逐题完成再落盘”的状态流，不是 token 级流式；题目失败不会静默消失。

@@ -86,12 +86,10 @@ export function QuestionBody({
               rows={5}
               value={value}
               onChange={(event) => onChange?.(event.target.value)}
-              placeholder="写出关键步骤和最终结果；如果用到公式，可以直接写 LaTeX，例如 \\frac{1}{2}。"
+              placeholder="写出关键步骤和最终结果。"
             />
           </div>
-        ) : (
-          <div className="short-answer-tag">简答题 · 按关键步骤评分</div>
-        )
+        ) : null
       ) : (
         <div
           className="choice-list"

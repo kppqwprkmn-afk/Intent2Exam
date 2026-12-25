@@ -12,7 +12,7 @@ import {
   Target,
   Users,
 } from 'lucide-react';
-import type { Attempt, Course, Exam } from '../../../shared/types';
+import type { Attempt, Exam } from '../../../shared/types';
 import { api, ApiError } from '../api';
 import { ErrorState, PageLoading } from '../components/Loading';
 import { PageHeader } from '../components/PageHeader';
@@ -22,7 +22,6 @@ import { MathText } from '../components/MathText';
 import {
   classNames,
   degreeClass,
-  formatDateTime,
   kpMasteryForAttempt,
   typeLabel,
 } from '../utils';
@@ -31,7 +30,6 @@ export default function AttemptReport() {
   const { attemptId = '' } = useParams();
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [exam, setExam] = useState<Exam | null>(null);
-  const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -44,7 +42,6 @@ export default function AttemptReport() {
         if (cancelled) return;
         setAttempt(result.attempt);
         setExam(result.exam);
-        setCourse(result.course);
       })
       .catch((err) => {
         if (cancelled) return;
@@ -84,9 +81,7 @@ export default function AttemptReport() {
       <PageHeader
         backTo={`/report/${exam.id}`}
         backLabel="返回班级学情"
-        eyebrow="ATTEMPT REPORT"
         title={exam.title}
-        subtitle={`${course?.title ?? ''} · ${attempt.studentName} · ${formatDateTime(attempt.submittedAt)}${attempt.live ? '' : ' · 演示作答'}`}
         actions={
           <>
             <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
@@ -110,10 +105,6 @@ export default function AttemptReport() {
       <section className="attempt-hero card">
         <ScoreRing score={attempt.totalScore} max={attempt.maxScore} />
         <div className="attempt-hero-copy">
-          <span className="eyebrow">SCORE & DIAGNOSIS</span>
-          <h2>
-            {percent >= 85 ? '掌握得不错，但还可以更稳。' : percent >= 60 ? '有基础，缺口也很清楚。' : '先把最容易丢的分捡回来。'}
-          </h2>
           <div className="attempt-pills">
             <span className="tag tag-good">全对 {summary?.full ?? 0} 题</span>
             <span className="tag tag-warn">部分得分 {summary?.partial ?? 0} 题</span>
@@ -134,16 +125,12 @@ export default function AttemptReport() {
               </span>
             )}
           </div>
-          <p className="attempt-note">
-            简答题由 AI 按评分细则判分，教师可在班级学情页复核；客观题由规则引擎确定性判分。
-          </p>
         </div>
       </section>
 
       <section className="kp-mastery-card card">
         <div className="panel-head">
           <div>
-            <span className="eyebrow">KNOWLEDGE MASTERY</span>
             <h2>知识点掌握</h2>
           </div>
           <Target size={19} />
@@ -174,10 +161,8 @@ export default function AttemptReport() {
       <section className="result-section">
         <div className="question-list-head">
           <div>
-            <span className="eyebrow">QUESTION REVIEW</span>
             <h2>逐题回看</h2>
           </div>
-          <span>点击题目展开作答、参考答案与反馈</span>
         </div>
         <div className="result-list">
           {[...exam.questions]

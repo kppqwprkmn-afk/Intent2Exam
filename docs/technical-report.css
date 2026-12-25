@@ -1,4 +1,4 @@
-/* 用途：技术文档 PDF 的打印样式。与产品 UI 同一套纸墨/朱砂语言，但为 A4 阅读优化。 */
+/* 用途：技术文档 PDF 的打印样式。技术报告保留纸墨/朱砂文档语言；产品界面已改为蓝/红/白 + 绿色成功状态（见 web/src/styles.css）。 */
 
 @page {
   size: A4;
@@ -280,4 +280,114 @@ figcaption {
   body {
     background: #fff;
   }
+}
+
+/* ── 蓝/红/白文档主题 ─────────────────────────────────── */
+
+body {
+  color: #111827;
+  background: #ffffff;
+}
+
+h1 {
+  color: #0b3d91;
+  border-bottom-color: #d6e2ff;
+}
+
+h2 {
+  color: #0b3d91;
+}
+
+h3 {
+  color: #344054;
+}
+
+strong {
+  color: #111827;
+}
+
+a {
+  color: #155eef;
+}
+
+blockquote {
+  border-left-color: #e53935;
+  background: #f7faff;
+  color: #344054;
+}
+
+code {
+  background: #f2f6ff;
+  color: #0b44c9;
+}
+
+pre {
+  border-color: #d6e2ff;
+  background: #f7faff;
+}
+
+th,
+td {
+  border-color: #d6e2ff;
+}
+
+th {
+  background: #edf3ff;
+  color: #0b3d91;
+}
+
+figure img {
+  border-color: #d6e2ff;
+}
+
+figcaption {
+  color: #667085;
+}
+
+.cover {
+  background-color: #0b3b8f;
+  background-image: linear-gradient(160deg, #0b3b8f 0%, #155eef 100%);
+  background-size: cover;
+  color: #ffffff;
+}
+
+.cover-eyebrow {
+  color: #dbe7ff;
+}
+
+.cover-seal {
+  border-color: #e53935;
+  background: #e53935;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.cover h1 {
+  color: #ffffff;
+}
+
+.cover-sub {
+  color: #dbe7ff;
+}
+
+.cover-kicker {
+  color: #dbe7ff;
+}
+
+.cover-rule {
+  background: #ff5a4f;
+}
+
+.cover-meta th,
+.cover-meta td {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  color: #eef4ff;
+}
+
+.cover-meta th {
+  color: #cfe0ff;
+}
+
+.cover-date {
+  color: #dbe7ff;
 }

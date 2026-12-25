@@ -25,7 +25,7 @@
 1. **仓库地址**：在 GitHub/Gitee 创建 Public 仓库，推送本目录（含 `.git` 与 tags），把链接填入 README 第 0 节。
 
    ```bash
-   git remote add origin <你的仓库地址>
+   git remote add origin https://github.com/kppqwprkmn-afk/Intent2Exam.git
    git push -u origin master --tags
    ```
 
@@ -80,7 +80,7 @@ pnpm test:provider
 
 - [ ] `git status` 干净；`data/`、`data-e2e/`、`data-openai-test/`、`.env`、`node_modules/` 未被提交；
 - [ ] `git log` 能看到 P01—P07 模块提交，不是单一 initial commit；
-- [ ] `v0.1` 与 `v1.1` tag 存在；
+- [ ] `v0.1` 与 `v1.2` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
 - [ ] 干净快照验证：`git archive HEAD` 解压到无依赖/无数据目录后 `pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`；
@@ -96,7 +96,7 @@ pnpm test:provider
 - **没有省赛基线**：人类在 P01 明确放弃旧作品、从零新建方案 A；旧作品代码/材料未进入本仓库。
 - **AI 判分是参考**：客观题规则判分；短答按 rubric；教师可复核；不用于高利害考试。
 - **没有真实用户访谈**：示例课程/演示班级为虚构；真实教师/学生验证是下一步。
-- **真实 Key 未端到端实测**：适配层已用本地模拟 OpenAI 服务验证；需填入 `.env` 后复测。
+- **真实 Key 未端到端实测**：按用户决定本次提交采用 mock 演示；适配层已用本地模拟 OpenAI 服务验证；真实 Key 模式为可选。
 
 ## 七、组别提醒
 
