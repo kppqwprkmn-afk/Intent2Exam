@@ -1,28 +1,28 @@
 # 提交清单 · 题契 Intent2Exam
 
 > 用途：按国赛要求逐项核对，避免漏交。  
-> 当前状态：**应用、测试、README、技术文档、Prompt 证据已就绪**；标 ⚠️ 的项目需要参赛者本人补填/录制/确认，AI 不能代做。
+> 当前状态：**应用、测试、README、技术文档、7:50 字幕版成片、AI 协同现场录屏与原始素材已就绪**；仍需参赛者本人确认身份/指导教师、报名缴费与最终提交。
 
 ## 一、赛规材料对照
 
 | 赛规要求 | 本包对应文件 | 状态 |
 |---|---|---|
-| 代码仓库（GitHub/Gitee，Public 或评审可访问） | 当前目录；已初始化 Git，7 个模块提交 + `v0.1` | ⚠️ 推到你的账号并设为 Public |
+| 代码仓库（GitHub/Gitee，Public 或评审可访问） | `kppqwprkmn-afk/Intent2Exam`；已 Public；最终 `v1.3` 待推送/确认 | ✅ |
 | 完整细粒度 Git 提交历史 | `git log --oneline --reverse` | ✅ P01—P07 模块提交；后续文档/视频提交继续追加 |
-| Prompt 历史（≥3 个核心功能迭代） | `docs/prompts/README.md`、`P01—P03`、`raw/` | ✅ 人类原文 + AI 自主迭代 + 原始会话；⚠️ 视频现场三条链由你录制 |
-| 原始 AI 对话导出/截图/录屏 | `docs/prompts/raw/session-transcript.md`、`session-messages.jsonl` | ⚠️ 建议补 DSH 界面截图/录屏到 `raw/assets/` |
+| Prompt 历史（≥3 个核心功能迭代） | `docs/prompts/README.md`、`P01—P03`、`raw/` | ✅ 人类原文 + AI 自主迭代 + 原始会话 + 视频现场三条链 |
+| 原始 AI 对话导出/截图/录屏 | `docs/prompts/raw/session-transcript.md`、`session-messages.jsonl`、`raw/assets/` | ✅ 已补入脱敏 DSH 截图与 AI 段录屏 |
 | README 10 分钟复现 | `README.md` 第 3 节；`.env.example` | ✅ |
 | 环境配置/依赖清单/环境变量模板 | `.env.example`、`pnpm-lock.yaml`、`package.json` | ✅ |
-| 演示视频（5—8 分钟，MP4 1080p） | `video/Intent2Exam-demo.mp4`（录制后放入） | ⚠️ 需参赛者录制/合成 |
-| 视频含 ≥2 分钟 AI 协同过程复现 | `docs/video-ai-collaboration-script.md`、`docs/video-storyboard.md` | ⚠️ 录制脚本已就绪；原始录屏需你补 |
+| 演示视频（5—8 分钟，MP4 1080p） | `video/Intent2Exam-demo.mp4`（7:50，字幕已烧录） | ✅ |
+| 视频含 ≥2 分钟 AI 协同过程复现 | `video/Intent2Exam-demo.mp4` 5:00—7:30 | ✅ 2:30 |
 | 技术文档 PDF（≤30 页） | `docs/technical-report.pdf`（当前 21 页） | ✅ 先填封面身份再重新生成 | 
 | 原创性 / 非开源包装 | 从零新建；旧作品未进入仓库；依赖为公开基础库 | ✅ |
 | 真实问题 / 完整闭环 | 大纲→契约→生成→发布→学生→学情→补偿卷 | ✅ |
 | 组别选择（研究生/A/B/C） | 以报名系统为准 | ⚠️ 按学籍选择，选错无条件取消资格 |
 
-## 二、必须由你补的 6 件事
+## 二、提交前确认
 
-1. **仓库地址**：在 GitHub/Gitee 创建 Public 仓库，推送本目录（含 `.git` 与 tags），把链接填入 README 第 0 节。
+1. **仓库地址**：公开仓库已创建并填入 README；确认最终 `v1.3` 推送成功、tags 可见、无痕窗口可访问。
 
    ```bash
    git remote add origin https://github.com/kppqwprkmn-afk/Intent2Exam.git
@@ -39,23 +39,23 @@
 
    重新生成 `docs/technical-report.pdf`。同时把 README 顶部的身份信息填好。
 
-3. **AI 协同录屏**：按 `docs/video-ai-collaboration-script.md` 真实录制 3 条现场 Prompt 链（至少 2 分钟），原始文件放 `docs/prompts/raw/assets/`。不要用后期配音伪造 AI 回复。
+3. **AI 协同录屏**：已完成 2026-12-26 DSH 现场录屏；脱敏截图/录屏片段已放 `docs/prompts/raw/assets/`，完整原始文件保留在本机；未用后期配音伪造 AI 回复。
 
-4. **演示视频**：按 `docs/video-storyboard.md` 录制/合成 5—8 分钟、1920×1080 的 MP4；AI 协同段 ≥2 分钟；放到 `video/Intent2Exam-demo.mp4`。视频内不要露出 API Key、个人网盘链接、真实学校/学生信息。
+4. **演示视频**：已按分镜合成 7:50、1920×1080 的 `video/Intent2Exam-demo.mp4`；字幕已烧录、无旁白；如补录旁白，沿用同一口径替换音频。
 
-5. **原始 Prompt 截图/录屏**：按 `docs/prompts/raw/assets/README.md` 放入 DSH 界面截图、3 条 Prompt 链截图/录屏；与 `docs/prompts/` 索引一一对应。
+5. **原始 Prompt 截图/录屏**：已按 `docs/prompts/raw/assets/README.md` 放入 DSH 界面截图、3 条 Prompt 链截图与 AI 段录屏；完整原始录屏保留在本机。
 
 6. **国赛报名与提交**：确认报名、缴费、组别；以赛事个人中心显示的精确截止时间为准；按官方入口上传作品/材料，保存提交回执。
 
 ## 三、视频规格自检
 
-- [ ] 5—8 分钟，MP4，1920×1080，H.264 + AAC；
-- [ ] ≥2 分钟 AI 协同过程复现（真实录屏，能看清 Prompt、AI 修改建议/代码与修复）；
-- [ ] 演示覆盖：工作台 → 命题工坊 → 生成现场 → 发布 → 学生 54 分 → 班级学情 → 补偿卷；
-- [ ] 使用 `video/cards/` 字卡与 `video/EDITING.md` 时间线（可选）；
-- [ ] 没有 Key、个人数据、无关窗口、系统通知；
-- [ ] 旁白/字幕与画面对应；
-- [ ] 文件名清晰（如 `Intent2Exam-demo.mp4`）。
+- [x] 5—8 分钟，MP4，1920×1080，H.264 + AAC（本片 7:50）；
+- [x] ≥2 分钟 AI 协同过程复现（2:30，真实 DSH 录屏）；
+- [x] 演示覆盖：工作台 → 命题工坊 → 生成现场 → 发布 → 学生 54 分 → 班级学情 → 补偿卷；
+- [x] 使用 `video/cards/` 字卡与 `video/EDITING.md` 时间线；
+- [x] 没有 Key、个人数据、无关窗口、系统通知（AI 段已裁去桌面/侧栏）；
+- [x] 字幕与画面对应（已按“直接描述、对老师用敬语、避免‘你’与‘一句话’”口径烧录；无旁白）；
+- [x] 文件名 `Intent2Exam-demo.mp4`。
 
 ## 四、技术文档自检
 
@@ -80,7 +80,7 @@ pnpm test:provider
 
 - [ ] `git status` 干净；`data/`、`data-e2e/`、`data-openai-test/`、`.env`、`node_modules/` 未被提交；
 - [ ] `git log` 能看到 P01—P07 模块提交，不是单一 initial commit；
-- [ ] `v0.1` 与 `v1.2` tag 存在；
+- [ ] `v0.1`、`v1.0`、`v1.1`、`v1.2` 与 `v1.3` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
 - [ ] 干净快照验证：`git archive HEAD` 解压到无依赖/无数据目录后 `pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`；

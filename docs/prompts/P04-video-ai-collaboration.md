@@ -1,13 +1,13 @@
 # P04 · 视频 AI 协同三条链（人类现场输入）
 
-> 状态：**录制脚本已就绪；原始录屏/截图待参赛者补充**。  
+> 状态：**已录制并剪入 7:50 成片（2026-12-26，DSH 现场录屏；最终 AI 段 2:30）**。  
 > 详细 Prompt、AI 回复预期、追问/纠偏分支、临时分支操作见 `docs/video-ai-collaboration-script.md`；整片 7:50 分镜见 `docs/video-storyboard.md`。  
-> 本文件是索引与验收口径；在录屏完成前，不把计划中的 Prompt 写成“已发生的对话”。
+> 本文件保留索引与验收口径；原始脱敏素材见 `raw/assets/`。
 
 ## 工具与场景
 
 - 工具/模型：DeepSeek Harness（`deepseek-flash`）；实际录屏可用同一工具。
-- 日期：2026-12-25 设计；录屏日期由参赛者补充。
+- 日期：2026-12-25 设计；2026-12-26 录制（DSH 画面显示 `DeepSeek-V4.1-Flash Max`）。
 - 位置：整片 5:00—7:30，共 2 分 30 秒；3 条链各约 45—60 秒。
 - 性质：**复盘式真实录屏**。真实 Bug 在临时分支回退，主线保持修复后的代码；录完恢复临时分支，主线不留回退提交。
 
@@ -74,13 +74,13 @@ page.getByRole('link', { name: '班级学情' }).click() 报 strict mode violati
 
 ## 录屏与提交检查
 
-- [ ] 录屏前：`git switch master`、`git status --short` 干净；只建临时分支 `demo/ai-collab` 做回退。
-- [ ] 录屏：1920×1080、30fps；不出现 `.env`、Key、个人账号、系统通知。
-- [ ] 录屏内容：3 条链各保留 Prompt、AI 回复、代码/diff、终端验证；AI 段合计 ≥2:00。
-- [ ] 录完：`git restore` 回退的文件；`git switch master`、`git branch -D demo/ai-collab`；`git status --short` 干净。
-- [ ] 原始文件放 `docs/prompts/raw/assets/`；与整片时间点、P04 索引对应。
-- [ ] 若正式新增了边界/回归测试：同步 `README.md`、`docs/technical-report.md`、`docs/EVOLUTION.md` 中的单测数量与测试文件数。
-- [ ] 不要把临时回退代码提交到主线；不要伪造 AI 回复。
+- [x] 录屏前：主仓库干净；使用独立录屏副本做回退，主仓库未改动。
+- [x] 录屏：原始录屏 2560×1600/60fps；最终剪入成片为 1920×1080/30fps；不出现 `.env`、Key、个人账号、系统通知。
+- [x] 录屏内容：3 条链均保留 Prompt、AI 回复、代码 diff 与验证结果；AI 段合计 2:30。DSH 对话区可见工具调用与命令结果，未另录独立终端/编辑器窗口。
+- [x] 录完：主仓库保持修复版；临时副本未提交回滚代码。
+- [x] 原始文件：脱敏裁剪版放 `docs/prompts/raw/assets/`；完整原始文件保留在本机。
+- [x] 未正式新增边界/回归测试；临时用例 23/30→30/30，E2E 整链 54 分。
+- [x] 没有伪造 AI 回复。
 
 ## 录屏后的回填项
 

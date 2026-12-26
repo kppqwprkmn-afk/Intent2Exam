@@ -849,7 +849,7 @@ $ pnpm test:openai   # 可选：真实 Key；需先填 .env
 <li><code>docs/prompts/raw/session-transcript.md</code>：从 DeepSeek Harness 会话日志导出的脱敏可读记录；包含人类原文（赛题与作品请求、选择方案 A、子智能体询问）、AI 可见回复与人类选择。</li>
 <li><code>docs/prompts/raw/session-messages.jsonl</code>：机器可读消息快照；<code>initial-brief.md</code> 为完整首条输入；<code>build-log.md</code> 为构建与 7 个真实 Bug 修复记录。</li>
 <li><code>docs/prompts/P01—P03</code>：人类原 Prompt、契约/蓝图迭代、生成/判分/端到端迭代；P02/P03 明确标注为“AI 自主执行迭代”，不冒充人类逐条 Prompt。</li>
-<li><code>docs/prompts/P04</code>（录制后补）：视频中 3 条人类现场 Prompt 链；原始录屏/截图放入 <code>raw/assets/</code>。在录制前不伪造成已完成的人类对话。</li>
+<li><code>docs/prompts/P04</code>（已录制）：2026-12-26 完成 3 条现场 Prompt 链录制，AI 段 2:30 剪入成片；脱敏截图与录屏片段在 <code>raw/assets/</code>，完整原始录屏保留在本机。未把计划伪装成已发生的人类对话。</li>
 </ul>
 <h2>4.5 10 分钟复现</h2>
 <pre><code class="language-bash">git clone https://github.com/kppqwprkmn-afk/Intent2Exam.git
@@ -938,8 +938,8 @@ pnpm start
 </thead>
 <tbody><tr>
 <td>过程可复现 25%</td>
-<td>7 个模块提交 + v0.1；原始会话/人类原文；P01—P03；9 单测 + E2E + Provider 测试；10 分钟复现；截图；无伪造历史声明</td>
-<td>7 个提交是跑通后按模块整理的快照；P04 现场录屏待参赛者补充</td>
+<td>7 个模块提交 + v0.1/v1.3；原始会话/人类原文；P01—P04；9 单测 + E2E + Provider 测试；10 分钟复现；截图；无伪造历史声明</td>
+<td>7 个提交是跑通后按模块整理的快照；P04 为复盘式录屏，非原始开发会话逐字回放</td>
 </tr>
 <tr>
 <td>实用价值 25%</td>
@@ -978,7 +978,7 @@ pnpm start
 <li>补 PDF/DOCX 大纲解析、教师题库与人工编辑题目；</li>
 <li>补多用户/并发存储、鉴权、云端部署；</li>
 <li>做真实教师/学生可用性验证，完善题目难度与评分校准；</li>
-<li>把视频中的 3 条现场 Prompt 链与原始录屏补入 <code>docs/prompts/raw/assets/</code>。</li>
+<li>已把视频中的 3 条现场 Prompt 链脱敏素材补入 <code>docs/prompts/raw/assets/</code>；如后续补录人声旁白，可沿用 <code>video/subtitles.srt</code> 口径。</li>
 </ol>
 <blockquote>
 <p>契约负责结构，AI 负责内容，校验负责底线，证据负责可复现。</p>
