@@ -5,6 +5,7 @@
 > 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.6` 提交版  
 > 仓库：[kppqwprkmn-afk/Intent2Exam](https://github.com/kppqwprkmn-afk/Intent2Exam)　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（7:50，字幕已烧录）  
 > Git 提交历史中文索引：[docs/git-history-zh.md](docs/git-history-zh.md)
+> 国赛作品介绍（提交版）：[docs/submission-introduction.md](docs/submission-introduction.md)
 > 开发 AI：DeepSeek Harness（`deepseek-flash`）　运行时 AI：mock 演示引擎 / OpenAI 兼容接口（DeepSeek、OpenAI、通义千问等）
 
 ![题契工作台](screenshots/01-dashboard.png)
