@@ -1,7 +1,7 @@
 # 题契 Intent2Exam｜把命题意图，写进一张可校验的卷子
 
 > 全国高校 Vibe Coding 开发挑战赛 · 国赛作品  
-> 组别：A 组　姓名：潘欣微　学校：广州理工学院　指导教师：待定（如有）  
+> 组别：A 组　姓名：潘欣微　学校：广州理工学院  
 > 版本：`v0.1` 可运行基线（2026-12-25）→ `v1.6` 提交版  
 > 仓库：[kppqwprkmn-afk/Intent2Exam](https://github.com/kppqwprkmn-afk/Intent2Exam)　技术文档：`docs/technical-report.pdf`　演示视频：`video/Intent2Exam-demo.mp4`（7:50，字幕已烧录）  
 > Git 提交历史中文索引：[docs/git-history-zh.md](docs/git-history-zh.md)
@@ -319,7 +319,7 @@ Attempt { studentName, answers, results, totalScore, maxScore, live }
 ## 10. 提交前确认
 
 1. GitHub Public 仓库已推送；确认链接在无痕窗口可访问，且最新 tag 与视频版本一致。
-2. 组别/姓名/学校已填；指导教师确定后补填。组别必须与学籍匹配。
+2. 组别/姓名/学校已填；组别必须与学籍匹配。
 3. 7:50 演示视频已剪入 `video/Intent2Exam-demo.mp4`，已补录旁白并烧录字幕；保留同一时间点与字幕底稿。
 4. DSH 脱敏截图/录屏与 3 条 Prompt 链已放入 `docs/prompts/raw/assets/` 与 `docs/prompts/raw/live-sessions/`；完整原始录屏与原始 `.jsonl.zstd` 保留在本机。
 5. 编辑 `docs/technical-report.md` 封面身份信息后执行 `pnpm build:report`，生成/更新 `docs/technical-report.pdf`（≤30 页）。

@@ -12,7 +12,6 @@
     <tr><th>参赛组别</th><td>A 组</td></tr>
     <tr><th>参赛选手</th><td>潘欣微</td></tr>
     <tr><th>学校</th><td>广州理工学院</td></tr>
-    <tr><th>指导教师</th><td>待定（如有）</td></tr>
     <tr><th>作品版本</th><td>v1.2（可运行基线 v0.1，2026-12-25）</td></tr>
     <tr><th>技术栈</th><td>React 18 · Vite 6 · TypeScript · Express 4 · JSON store · SSE · KaTeX</td></tr>
     <tr><th>开发 AI</th><td>DeepSeek Harness（deepseek-flash）</td></tr>
@@ -548,4 +547,4 @@ pnpm start
 | 可运行基线 | 提交 `f188a99` / tag `v0.1` |
 | 提交版 | tag `v1.2` |
 
-> 仓库/视频链接与指导教师由参赛者最终确认；本报告中的示例数据均为虚构演示数据。
+> 仓库/视频链接由参赛者最终确认；本报告中的示例数据均为虚构演示数据。

@@ -2,7 +2,7 @@
   <div style="color:#dbe7ff;font-size:8pt;font-weight:700;letter-spacing:0.18em;">INTENT2EXAM · TEACHER REVIEW · v1.2</div>
   <div style="font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;font-size:28pt;font-weight:800;margin-top:7mm;letter-spacing:-0.02em;">题契 Intent2Exam</div>
   <div style="color:#dbe7ff;font-size:13pt;margin-top:3mm;">给老师先看 · 作品与材料总览</div>
-  <div style="color:#dbe7ff;font-size:8.5pt;margin-top:9mm;line-height:1.7;">全国高校 Vibe Coding 开发挑战赛 · 国赛<br/>A 组 · 潘欣微 · 广州理工学院 · 指导教师：待定（如有）</div>
+<div style="color:#dbe7ff;font-size:8.5pt;margin-top:9mm;line-height:1.7;">全国高校 Vibe Coding 开发挑战赛 · 国赛<br/>A 组 · 潘欣微 · 广州理工学院</div>
   <div style="position:absolute;right:12mm;top:11mm;width:16mm;height:16mm;border:1.5pt solid #ff8a80;border-radius:2mm;display:flex;align-items:center;justify-content:center;color:#ffffff;background:#e53935;font-size:24pt;font-weight:700;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">契</div>
 </div>
 
