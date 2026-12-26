@@ -1,6 +1,6 @@
 # 演示视频
 
-- 成片：`Intent2Exam-demo.mp4`（7:50，1920×1080，H.264 + AAC；字幕已烧录，无旁白）。
+- 成片：`Intent2Exam-demo.mp4`（7:50，1920×1080，H.264 + AAC；已补录旁白并烧录字幕）。
 - 整片分镜：`docs/video-storyboard.md`（建议 7 分 50 秒；产品段 0:00—5:00，AI 协同段 5:00—7:30，收束 7:30—7:50）。
 - AI 协同录屏脚本：`docs/video-ai-collaboration-script.md`（3 条真实 Prompt 链；原始文件放 `docs/prompts/raw/assets/`）。
 - 视频字卡：`video/cards/`（1920×1080；`pnpm build:cards` 重新生成）。

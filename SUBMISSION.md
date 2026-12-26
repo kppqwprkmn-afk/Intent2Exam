@@ -7,13 +7,13 @@
 
 | 赛规要求 | 本包对应文件 | 状态 |
 |---|---|---|
-| 代码仓库（GitHub/Gitee，Public 或评审可访问） | `kppqwprkmn-afk/Intent2Exam`；已 Public；最终 `v1.4` | ✅ |
+| 代码仓库（GitHub/Gitee，Public 或评审可访问） | `kppqwprkmn-afk/Intent2Exam`；已 Public；最终 `v1.5` | ✅ |
 | 完整细粒度 Git 提交历史 | `git log --oneline --reverse` | ✅ P01—P07 模块提交；后续文档/视频提交继续追加 |
 | Prompt 历史（≥3 个核心功能迭代） | `docs/prompts/README.md`、`P01—P03`、`raw/` | ✅ 人类原文 + AI 自主迭代 + 原始会话 + 视频现场三条链 |
 | 原始 AI 对话导出/截图/录屏 | `docs/prompts/raw/session-transcript.md`、`session-messages.jsonl`、`raw/assets/` | ✅ 已补入脱敏 DSH 截图与 AI 段录屏 |
 | README 10 分钟复现 | `README.md` 第 3 节；`.env.example` | ✅ |
 | 环境配置/依赖清单/环境变量模板 | `.env.example`、`pnpm-lock.yaml`、`package.json` | ✅ |
-| 演示视频（5—8 分钟，MP4 1080p） | `video/Intent2Exam-demo.mp4`（7:50，字幕已烧录） | ✅ |
+| 演示视频（5—8 分钟，MP4 1080p） | `video/Intent2Exam-demo.mp4`（7:50，旁白+字幕） | ✅ |
 | 视频含 ≥2 分钟 AI 协同过程复现 | `video/Intent2Exam-demo.mp4` 5:00—7:30 | ✅ 2:30 |
 | 技术文档 PDF（≤30 页） | `docs/technical-report.pdf`（当前 21 页） | ✅ 先填封面身份再重新生成 | 
 | 原创性 / 非开源包装 | 从零新建；旧作品未进入仓库；依赖为公开基础库 | ✅ |
@@ -22,7 +22,7 @@
 
 ## 二、提交前确认
 
-1. **仓库地址**：公开仓库已创建并填入 README；确认最终 `v1.4` 推送成功、tags 可见、无痕窗口可访问。
+1. **仓库地址**：公开仓库已创建并填入 README；确认最终 `v1.5` 推送成功、tags 可见、无痕窗口可访问。
 
    ```bash
    git remote add origin https://github.com/kppqwprkmn-afk/Intent2Exam.git
@@ -41,7 +41,7 @@
 
 3. **AI 协同录屏**：已完成 2026-12-26 DSH 现场录屏；脱敏截图/录屏片段已放 `docs/prompts/raw/assets/`，完整原始文件保留在本机；未用后期配音伪造 AI 回复。
 
-4. **演示视频**：已按分镜合成 7:50、1920×1080 的 `video/Intent2Exam-demo.mp4`；字幕已烧录、无旁白；如补录旁白，沿用同一口径替换音频。
+4. **演示视频**：已按分镜合成 7:50、1920×1080 的 `video/Intent2Exam-demo.mp4`；已补录旁白并烧录字幕，音轨与画面同步。
 
 5. **原始 Prompt 截图/录屏**：已按 `docs/prompts/raw/assets/README.md` 放入 DSH 界面截图、3 条 Prompt 链截图与 AI 段录屏；完整原始录屏保留在本机。
 
@@ -54,7 +54,7 @@
 - [x] 演示覆盖：工作台 → 命题工坊 → 生成现场 → 发布 → 学生 54 分 → 班级学情 → 补偿卷；
 - [x] 使用 `video/cards/` 字卡与 `video/EDITING.md` 时间线；
 - [x] 没有 Key、个人数据、无关窗口、系统通知（AI 段已裁去桌面/侧栏）；
-- [x] 字幕与画面对应（已按“直接描述、对老师用敬语、避免‘你’与‘一句话’”口径烧录；无旁白）；
+- [x] 旁白与字幕对应（已按“短句直述、对老师用敬语、避免‘你’与‘一句话’”口径录制/烧录）；
 - [x] 文件名 `Intent2Exam-demo.mp4`。
 
 ## 四、技术文档自检
@@ -80,7 +80,7 @@ pnpm test:provider
 
 - [ ] `git status` 干净；`data/`、`data-e2e/`、`data-openai-test/`、`.env`、`node_modules/` 未被提交；
 - [ ] `git log` 能看到 P01—P07 模块提交，不是单一 initial commit；
-- [ ] `v0.1`、`v1.0`、`v1.1`、`v1.2`、`v1.3` 与 `v1.4` tag 存在；
+- [ ] `v0.1`、`v1.0`、`v1.1`、`v1.2`、`v1.3`、`v1.4` 与 `v1.5` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
 - [ ] 干净快照验证：`git archive HEAD` 解压到无依赖/无数据目录后 `pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`；
