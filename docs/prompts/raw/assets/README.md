@@ -6,7 +6,9 @@
 - `chain1-prompt.png`、`chain1-contract.png`：链 1 的 Prompt 与结论截图。
 - `chain2-prompt.png`、`chain2-mock-75.png`：链 2 的 Prompt 与 23/30→30/30 修复截图。
 - `chain3-prompt.png`、`chain3-e2e-exact.png`：链 3 的 Prompt 与 E2E 结果截图。
+- `dsh-workspaces-chain123.png`：DSH 工作区列表中 chain1/chain2/chain3 三个现场会话的截图。
 - 上述 6 张截图均从原始录屏裁剪，只保留 DSH 对话区；完整原始录屏（含桌面与侧栏）保留在参赛者本机 `Videos`，不随包提交。
+- 三条现场会话的脱敏可读记录、过滤后 JSONL 与工具执行轨迹见 [../live-sessions/](../live-sessions/)。
 
 以下为收集要求与注意事项：
 

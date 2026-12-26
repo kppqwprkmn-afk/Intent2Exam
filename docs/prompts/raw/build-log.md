@@ -2,6 +2,7 @@
 
 > 本文件是开发过程的审计摘要。原始人类/AI 消息见 [session-transcript.md](session-transcript.md)，机器可读消息见 [session-messages.jsonl](session-messages.jsonl)。
 > 开发工具：DeepSeek Harness（`deepseek-flash`）；开发日期：2026-12-25。
+> 注：本记录止于 2026-12-25 的开发阶段；视频、旁白与三条现场会话已在 2026-12-26 的 P19—P22 补入，当前状态见仓库 README 与 P04。
 
 ## 1. 时间线（真实）
 

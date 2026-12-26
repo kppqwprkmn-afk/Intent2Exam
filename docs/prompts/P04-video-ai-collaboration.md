@@ -72,6 +72,16 @@ page.getByRole('link', { name: '班级学情' }).click() 报 strict mode violati
 - 验证：`pnpm build`（首次）、`pnpm e2e`；预期 `{"ok": true, "liveScore": "54"}`、console error 0、截图列表完整。
 - 说明：这是测试选择器问题，不是产品 Bug；不要用 `.first()` 掩盖。
 
+## 现场会话导出（2026-12-26）
+
+- 三条链是分别在 `ai-collab-recording/chain1`、`chain2`、`chain3` 工作区中真实输入的；对应 DSH 会话列表见工作区截图 `raw/assets/dsh-workspaces-chain123.png`。
+- 脱敏可读记录、过滤后 JSONL 与工具执行轨迹：
+  - `raw/live-sessions/chain1-session.md` / `.jsonl`
+  - `raw/live-sessions/chain2-session.md` / `.jsonl`
+  - `raw/live-sessions/chain3-session.md` / `.jsonl`
+- 导出规则：保留人类 Prompt、AI 可见回复、工具调用与结果；过滤内部推理、系统提示、工作区/技能注入与系统提醒。原始 `.jsonl.zstd` 保留在本机，未公开。
+- 三条链的工具调用数：链 1 为 21 次、链 2 为 28 次、链 3 为 11 次；最终答案与验证结果见各链记录。
+
 ## 录屏与提交检查
 
 - [x] 录屏前：主仓库干净；使用独立录屏副本做回退，主仓库未改动。

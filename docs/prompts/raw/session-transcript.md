@@ -153,7 +153,7 @@ AI辅助编程IDE/工具:Cursor、Windsurf、Trae、通义灵码等。
 我选择呢放弃省赛作品再创建一个新的 选择方案a
 ```
 
-> 从这一步开始，AI 自主完成 Intent2Exam 的从 0 搭建；真实提交、测试与 Bug 修复见 [build-log.md](build-log.md)。视频录屏将补充三条人类现场输入的 Prompt 链，脚本见 [../../video-ai-collaboration-script.md](../../video-ai-collaboration-script.md)。
+> 从这一步开始，AI 自主完成 Intent2Exam 的从 0 搭建；真实提交、测试与 Bug 修复见 [build-log.md](build-log.md)。视频中的三条人类现场 Prompt 链已于 2026-12-26 录制；脚本见 [../../video-ai-collaboration-script.md](../../video-ai-collaboration-script.md)，脱敏会话见 [live-sessions/](live-sessions/)。
 
 ## 5. 人类消息（原文）
 

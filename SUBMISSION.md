@@ -7,7 +7,7 @@
 
 | 赛规要求 | 本包对应文件 | 状态 |
 |---|---|---|
-| 代码仓库（GitHub/Gitee，Public 或评审可访问） | `kppqwprkmn-afk/Intent2Exam`；已 Public；最终 `v1.5` | ✅ |
+| 代码仓库（GitHub/Gitee，Public 或评审可访问） | `kppqwprkmn-afk/Intent2Exam`；已 Public；最终 `v1.6` | ✅ |
 | 完整细粒度 Git 提交历史 | `git log --oneline --reverse` | ✅ P01—P07 模块提交；后续文档/视频提交继续追加 |
 | Prompt 历史（≥3 个核心功能迭代） | `docs/prompts/README.md`、`P01—P03`、`raw/` | ✅ 人类原文 + AI 自主迭代 + 原始会话 + 视频现场三条链 |
 | 原始 AI 对话导出/截图/录屏 | `docs/prompts/raw/session-transcript.md`、`session-messages.jsonl`、`raw/assets/` | ✅ 已补入脱敏 DSH 截图与 AI 段录屏 |
@@ -22,7 +22,7 @@
 
 ## 二、提交前确认
 
-1. **仓库地址**：公开仓库已创建并填入 README；确认最终 `v1.5` 推送成功、tags 可见、无痕窗口可访问。
+1. **仓库地址**：公开仓库已创建并填入 README；确认最终 `v1.6` 推送成功、tags 可见、无痕窗口可访问。
 
    ```bash
    git remote add origin https://github.com/kppqwprkmn-afk/Intent2Exam.git
@@ -80,7 +80,7 @@ pnpm test:provider
 
 - [ ] `git status` 干净；`data/`、`data-e2e/`、`data-openai-test/`、`.env`、`node_modules/` 未被提交；
 - [ ] `git log` 能看到 P01—P07 模块提交，不是单一 initial commit；
-- [ ] `v0.1`、`v1.0`、`v1.1`、`v1.2`、`v1.3`、`v1.4` 与 `v1.5` tag 存在；
+- [ ] `v0.1`、`v1.0`、`v1.1`、`v1.2`、`v1.3`、`v1.4`、`v1.5` 与 `v1.6` tag 存在；
 - [ ] `pnpm install` 后 `allowBuilds`/esbuild 不被卡住；
 - [ ] `pnpm test` 9/9；`pnpm e2e` `{ok:true,liveScore:"54"}`；`pnpm test:provider` `{ok:true}`；
 - [ ] 干净快照验证：`git archive HEAD` 解压到无依赖/无数据目录后 `pnpm install --frozen-lockfile && pnpm build && pnpm test && pnpm e2e`；记录见 `docs/REPRO_CLEAN_INSTALL.md`；
