@@ -2,18 +2,37 @@
 
 > 赛事要求：至少 3 个核心功能迭代的完整 Prompt 链，包含提问、AI 修改建议、引导修复 Bug 的过程；需能导出，不能导出则截图或录屏。
 > 本作品使用 DeepSeek Harness（`deepseek-flash`）；原始会话日志已脱敏导出到 `raw/`。
-> 注意：本文件的 `P01`—`P03` 是**功能迭代 Prompt 链编号**；提交信息里的 `[P01]`—`[P07]` 是**模块提交编号**，两者不是一一对应；映射见 `docs/EVOLUTION.md` 第 3 节。
+> 编号说明：本文件的 `P01`—`P04` 是 **Prompt 证据编号**；提交信息里的 `[P01]`—`[P07]` 是 **Git 模块提交编号**；两者不是一一对应（映射见 `docs/EVOLUTION.md` 第 3 节）。
+
+## 三条核心迭代链（评审快速核对）
+
+> 计数口径：本作品提交的 **3 条核心链**为 **① P01→P02/P03 原始构建**、**② P04 现场链 2（75% Bug）**、**③ P04 现场链 3（E2E 选择器）**。三条都包含人类 Prompt、AI 修改/执行和可核对验证。**P04 现场链 1 是只读分析，作为补充证据，不计入三条**，不拿它凑数。
+
+| 核心链 | 核心功能 | 你的 Prompt（人类原文/位置） | AI 的修改建议与实际改动 | 你如何引导修复/验收 | 可核对证据 |
+|---|---|---|---|---|---|
+| **① P01→P02/P03**（2026-12-25 原始构建） | 意图 → ExamContract → 蓝图 → 生成/判分/E2E | 首条：“参加国赛中 我要创建作品…三个题材方案…”（全文 `raw/initial-brief.md`）；选型后：“我选择呢放弃省赛作品再创建一个新的 选择方案a”（`raw/session-transcript.md`） | AI 先给 A/B/C 三案并建议“已有省赛作品优先不换题”；人类选 A 后，AI 自主完成 P02/P03：契约/蓝图、mock/OpenAI Provider、SSE 任务、判分/学情、前端、9 单测与 E2E；真实修复 F1—F8（`raw/build-log.md`） | 人类给出 48 小时、从零新建、默认 mock 无 Key、10 分钟可复现、完整闭环等约束；以“放弃旧作品”纠偏 AI 的“优先升级旧作品”建议；以 9/9 + E2E 54 分验收；随后要求把关键 Bug 录成现场 Prompt 链（②/③） | `raw/session-transcript.md`、`raw/initial-brief.md`、`raw/build-log.md`；提交 `3ab6b9f`、`db264f3`、`f08a741`、`1244923`、`fba71b8`、`bb2a237`、`f188a99` |
+| **② P04 现场链 2**（2026-12-26） | 简答判分：归一化后与参考答案完全一致却只给 75% | “我正在做一次真实 Bug 的复盘录屏…请先不要改代码…确认原因后，再给最小修复…验收…”（完整 `raw/live-sessions/chain2-session.md`） | AI 定位 `gradeWithHeuristic`：先看步骤关键词、未先判断完全相等；恢复 `answer === reference` 提前返回满分；30 分题 23→30；不改其他判分分支 | 人类先要求根因 + 最小复现，再要求最小修复，并限制“不要放宽其他情况”；验收 23/30→30/30、`pnpm test` 9/9、E2E 54 分 | `raw/live-sessions/chain2-session.md`（`.jsonl`）；`P04-video-ai-collaboration.md`；视频 5:58—6:50 |
+| **③ P04 现场链 3**（2026-12-26） | E2E 回归：Playwright 链接选择器 strict mode | “运行 pnpm e2e 时…班级学情…报 strict mode violation…判断这是产品 Bug 还是测试选择器问题…只改测试选择器…”（完整 `raw/live-sessions/chain3-session.md`） | AI 判断是测试选择器问题，解释 accessible name 的子串匹配；最小修复 `exact: true`；不改产品文案/业务断言 | 人类要求“只改测试选择器，不改产品文案和业务断言”；验收 `pnpm e2e` 通过、`liveScore:"54"`、console error 0 | `raw/live-sessions/chain3-session.md`（`.jsonl`）；`P04-video-ai-collaboration.md`；视频 6:50—7:30 |
+| **补充：P04 现场链 1**（2026-12-26，不计入 3 条） | 契约/蓝图核对：30/50/20 在 6 题为何是 2/3/1；找未覆盖边界 | 原 Prompt 明确“先不要改代码”“只读当前仓库”（`raw/live-sessions/chain1-session.md`） | AI 解释 floor/余数/tie-break，指出 30/50/20 已有测试覆盖，提出 `33/33/34、5 题` 边界与注释笔误；该会话未改代码 | 人类以只读方式验收；它作为链 ① 的验证补充，不用于凑数 | `raw/live-sessions/chain1-session.md`（`.jsonl`）；视频 5:12—5:58 |
+
+**三条核心链的完整 Prompt 入口：**
+
+1. ① 原始构建：`raw/initial-brief.md`（首条赛题全文）→ `raw/session-transcript.md`（人类回复与 AI 方案）→ `raw/build-log.md`（执行、F1—F8、验证）。
+2. ② 75% Bug：`raw/live-sessions/chain2-session.md`（人类 Prompt → AI 根因/最小修复 → 工具执行与验证）。
+3. ③ E2E 选择器：`raw/live-sessions/chain3-session.md`（人类 Prompt → AI 判断/最小修复 → E2E 结果）。
+
+> 链 ① 的 P02/P03 是 AI 在人类总目标、约束与验收下自主执行；本文件不把 AI 内部计划伪装成人类逐条 Prompt。链 ②/③ 是 2026-12-26 现场输入，完整保留人类 Prompt、AI 可见回复、工具调用与命令结果。
 
 ## 索引
 
 | 编号 | 主题 | 性质 | 关联提交 | 原始记录 | 视频时间点 |
 |---|---|---|---|---|---|
-| P01 | 选题收敛与方案 A 决策 | **人类原文** | P01—P07（总目标） | `raw/session-transcript.md`、`raw/initial-brief.md` | 待回填 |
-| P02 | 契约与蓝图：把意图编译成结构 | AI 自主执行（人类总目标触发） | `db264f3`（P02）、`f08a741`（P03）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
-| P03 | 生成、判分与端到端：真实 Bug 修复 | AI 自主执行（人类总目标触发） | `1244923`（P04）、`fba71b8`（P05）、`bb2a237`（P06）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | 待回填 |
-| P04 | 人类现场 Prompt：视频 AI 协同三条链 | **人类现场输入**（2026-12-26 已录制） | 见视频分镜 | `P04-video-ai-collaboration.md`、`docs/video-ai-collaboration-script.md`、`raw/assets/` | 约 2 分 30 秒 |
+| P01 | 选题收敛与方案 A 决策 | **人类原文** | P01—P07（总目标） | `raw/session-transcript.md`、`raw/initial-brief.md` | —（不在成片；决策见原始会话） |
+| P02 | 契约与蓝图：把意图编译成结构 | AI 自主执行（人类总目标触发） | `db264f3`（P02）、`f08a741`（P03）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | —（不在成片；同类修复见 P04 链 2/3） |
+| P03 | 生成、判分与端到端：真实 Bug 修复 | AI 自主执行（人类总目标触发） | `1244923`（P04）、`fba71b8`（P05）、`bb2a237`（P06）、`f188a99`（P07） | `raw/build-log.md`、`raw/session-transcript.md` | —（不在成片；同类修复见 P04 链 2/3） |
+| P04 | 人类现场 Prompt：视频 AI 协同三条链 | **人类现场输入**（2026-12-26 已录制） | `1244923`（F3）、`f188a99`（F5）；复盘录制，主线已修复 | `P04-video-ai-collaboration.md`、`raw/assets/`、`raw/live-sessions/` | 5:00—7:30（2:30；链 2/3 计入核心链 ②/③，链 1 为只读补充） |
 
-> 真实性说明：P01 是会话中真实的人类原文；P02/P03 是人类给定总目标后由 AI 自主完成的功能迭代，**不是**人类逐条输入的 Prompt，本文档不把 AI 内部计划伪装成人类原话。P04 是 2026-12-26 在视频录屏中现场输入的三条 Prompt 链；脱敏截图与录屏片段在 `raw/assets/`，完整原始录屏保留在本机。这三类证据共同构成“人类定义意图 + AI 自主执行 + 人类验收”的真实链路。
+> 真实性说明：P01 是会话中真实的人类原文；P02/P03 是人类给定总目标后由 AI 自主完成的功能迭代，**不是**人类逐条输入的 Prompt，本文档不把 AI 内部计划伪装成人类原话。P04 是 2026-12-26 在视频录屏中现场输入的三条 Prompt 链；脱敏截图与录屏片段在 `raw/assets/` 与 `raw/live-sessions/`，完整原始录屏保留在本机。顶部核心链映射按真实发生情况计数：核心链 ① 为 P01→P02/P03 原始构建，核心链 ②/③ 为 P04 现场链 2/3；P04 现场链 1 只读、作为补充不计入三条。这些证据共同构成“人类定义意图 + AI 自主执行 + 人类验收”的真实链路。
 
 ## P01 · 选题收敛与方案 A 决策
 
@@ -115,7 +134,8 @@ $ pnpm e2e                                          # {"ok": true, "liveScore": 
 ## P04 · 视频 AI 协同三条链（人类现场输入）
 
 - 已录制：2026-12-26 在 DSH 中完成 3 条 Prompt 链（契约/蓝图、75% Bug、E2E 选择器）；每条链保留 Prompt、AI 回复与验证结果。
-- 原始证据位置：`raw/assets/`（6 张脱敏 DSH 截图 + `ai-collab-2m30.mp4`）。
+- 计数：链 2（75% Bug）与链 3（E2E 选择器）计入核心链 ②/③；链 1（契约/蓝图核对）只读、作为补充，不计入三条。
+- 原始证据位置：`raw/assets/`（6 张脱敏 DSH 截图 + `ai-collab-2m30.mp4`）；三条现场会话的可读记录与过滤后 JSONL 在 `raw/live-sessions/`。
 - 已剪入 7:50 成片的 AI 段（5:00—7:30）；完整原始录屏保留在本机 `Videos`。
 - 完整原始录屏另含桌面与侧栏，不随包提交；展示口径为“复盘式录屏”。
 
@@ -124,6 +144,7 @@ $ pnpm e2e                                          # {"ok": true, "liveScore": 
 - [x] 原始会话日志已从 DSH 导出并脱敏；人类原文与 AI 回复保持原顺序；
 - [x] P01 是人类真实原文；P02/P03 已标注为 AI 自主执行，不冒充人类逐条 Prompt；
 - [x] P04 的现场录屏/截图已补充到 `raw/assets/`（脱敏版）；
+- [x] 顶部“三条核心迭代链”按真实发生情况计数；现场链 1 只读，标为补充不凑数；
 - [x] 密钥、个人网盘链接、本地用户名路径已脱敏；
 - [x] 每条链能对应到真实提交、文件或测试；
 - [x] 示例课程与演示班级为虚构数据。
